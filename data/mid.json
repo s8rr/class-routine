@@ -7,7 +7,7 @@
   },
   "id": "mid",
   "label": "Mid",
-  "enabled": true,
+  "enabled": false,
   "default_mode": "class",
   "class_view_exams": false,
   "classes_off_during": true,
