@@ -13,11 +13,7 @@
   "sections_by_semester": {
     "1": [
       "1A",
-      "1B",
-      "1C",
-      "1D",
-      "1E",
-      "1F"
+      "1B"
     ],
     "2": [
       "2A",
@@ -41,42 +37,38 @@
       "4C",
       "4D",
       "4E",
-      "4F",
-      "4G"
+      "4F"
     ],
     "5": [
       "5A",
       "5B",
-      "5C1",
-      "5C2"
+      "5C",
+      "5D",
+      "5E",
+      "5F",
+      "5G"
     ],
     "6": [
       "6A",
       "6B",
-      "6C",
-      "6D",
-      "6E",
-      "6F"
+      "6C"
     ],
     "7": [
       "7A",
-      "7B"
+      "7B",
+      "7C",
+      "7D",
+      "7E",
+      "7F"
     ],
     "8": [
       "8A",
-      "8B",
-      "8C",
-      "8D",
-      "8E"
+      "8B"
     ]
   },
   "sections": [
     "1A",
     "1B",
-    "1C",
-    "1D",
-    "1E",
-    "1F",
     "2A",
     "2B",
     "2C",
@@ -95,112 +87,112 @@
     "4D",
     "4E",
     "4F",
-    "4G",
     "5A",
     "5B",
-    "5C1",
-    "5C2",
+    "5C",
+    "5D",
+    "5E",
+    "5F",
+    "5G",
     "6A",
     "6B",
     "6C",
-    "6D",
-    "6E",
-    "6F",
     "7A",
     "7B",
+    "7C",
+    "7D",
+    "7E",
+    "7F",
     "8A",
-    "8B",
-    "8C",
-    "8D",
-    "8E"
+    "8B"
   ],
   "weekly_routine": {
     "1A": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "GE",
-          "teacher": "RMA",
-          "room": "902"
+          "teacher": "Ataur",
+          "room": "611"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "MED",
-          "teacher": "MR",
-          "room": "909"
+          "teacher": "MOSTAFIZUR",
+          "room": "606"
         },
         {
-          "time": "11:00 AM - 12:40 PM",
-          "subject": "FBL",
-          "teacher": "TASLIMA",
-          "room": "610"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "PFL",
-          "teacher": "AJT",
-          "room": "604"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "IEEL",
+          "teacher": "KMAY",
+          "room": "506"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DIC",
-          "teacher": "KLD",
-          "room": "403"
+          "time": "10:00 AM - 12:00 PM",
+          "subject": "FBL",
+          "teacher": "MAWLA",
+          "room": "611"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CFE",
-          "teacher": "AMS",
-          "room": "902"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IEEL",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "IEE",
           "teacher": "KMAY",
-          "room": "508"
+          "room": "404"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "IEE",
-          "teacher": "KMAY",
-          "room": "1004"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DIC",
-          "teacher": "KLD",
-          "room": "613"
+          "teacher": "AU",
+          "room": "1004"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "PF",
-          "teacher": "AJT",
-          "room": "411"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "GE",
+          "teacher": "Ataur",
+          "room": "612"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "IEE",
           "teacher": "KMAY",
-          "room": "405"
+          "room": "404"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "PF",
+          "teacher": "MHN",
+          "room": "910"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "PFL",
+          "teacher": "MHN",
+          "room": "904"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "GE",
-          "teacher": "RMA",
-          "room": "404"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "PF",
+          "teacher": "MHN",
+          "room": "411"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "PF",
-          "teacher": "AJT",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DIC",
+          "teacher": "AU",
+          "room": "410"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "CFE",
+          "teacher": "TASMIN",
           "room": "410"
         }
       ],
@@ -210,203 +202,13 @@
     "1B": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "GE",
-          "teacher": "RMA",
-          "room": "902"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "MED",
-          "teacher": "MR",
-          "room": "909"
-        },
-        {
-          "time": "01:30 PM - 03:10 PM",
-          "subject": "FBL",
-          "teacher": "TASLIMA",
-          "room": "610"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "IEE",
-          "teacher": "MRRC",
-          "room": "410"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DIC",
-          "teacher": "KLD",
-          "room": "409"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "PFL",
-          "teacher": "MH",
+          "teacher": "MOSTAFIZUR",
           "room": "606"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PF",
-          "teacher": "MH",
-          "room": "901"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IEEL",
-          "teacher": "MRRC",
-          "room": "506"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CFE",
-          "teacher": "AMS",
-          "room": "902"
-        },
-        {
-          "time": "11:15 AM - 11:30 PM",
-          "subject": "DIC",
-          "teacher": "KLD",
-          "room": "611"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "GE",
-          "teacher": "RMA",
-          "room": "404"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "IEE",
-          "teacher": "MRRC",
-          "room": "903"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PF",
-          "teacher": "MH",
-          "room": "411"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "1C": {
-      "Saturday": [
-        {
-          "time": "08:55 AM - 10:35 AM",
-          "subject": "FBL",
-          "teacher": "TASLIMA",
-          "room": "610"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "GE",
-          "teacher": "RMA",
-          "room": "902"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MED",
-          "teacher": "MR",
-          "room": "909"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "IEE",
-          "teacher": "CFK",
-          "room": "409"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "PFL",
-          "teacher": "MHN",
-          "room": "604"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DIC",
-          "teacher": "KLD",
-          "room": "404"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PF",
-          "teacher": "MHN",
-          "room": "408"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "IEE",
-          "teacher": "CFK",
-          "room": "411"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "DIC",
-          "teacher": "KLD",
-          "room": "902"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "IEEL",
-          "teacher": "CFK",
-          "room": "506"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CFE",
-          "teacher": "AMS",
-          "room": "902"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "GE",
-          "teacher": "RMA",
-          "room": "404"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PF",
-          "teacher": "MHN",
-          "room": "404"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "1D": {
-      "Saturday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "IEEL",
-          "teacher": "CFK",
-          "room": "506"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MED",
-          "teacher": "MA",
-          "room": "608"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "GE",
           "teacher": "Ataur",
           "room": "611"
@@ -414,254 +216,76 @@
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:25 AM",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "PFL",
+          "teacher": "MFF",
+          "room": "909"
+        },
+        {
+          "time": "12:00 PM - 02:00 PM",
           "subject": "FBL",
           "teacher": "MAWLA",
-          "room": "610"
+          "room": "611"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "IEE",
-          "teacher": "CFK",
-          "room": "409"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "PFL",
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "PF",
           "teacher": "MHN",
-          "room": "604"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CFE",
-          "teacher": "AMS",
-          "room": "901"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "IEE",
-          "teacher": "CFK",
           "room": "405"
         }
       ],
-      "Tuesday": [
+      "Monday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "GE",
-          "teacher": "Ataur",
-          "room": "611"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CFE",
+          "teacher": "TASMIN",
+          "room": "901"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "1003"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PF",
-          "teacher": "MHN",
-          "room": "406"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PF",
-          "teacher": "MHN",
-          "room": "610"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "404"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "1E": {
-      "Saturday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "GE",
-          "teacher": "Ataur",
-          "room": "611"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MED",
-          "teacher": "MA",
-          "room": "608"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "IEEL",
           "teacher": "MTS",
           "room": "506"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "PFL",
-          "teacher": "NBH",
-          "room": "608"
         },
         {
-          "time": "11:25 AM - 01:05 PM",
-          "subject": "FBL",
-          "teacher": "MAWLA",
-          "room": "610"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DIC",
+          "teacher": "KLD",
+          "room": "1003"
         }
       ],
-      "Monday": [
+      "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "GE",
           "teacher": "Ataur",
           "room": "612"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "IEE",
-          "teacher": "MTS",
-          "room": "903"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CFE",
-          "teacher": "AMS",
-          "room": "903"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "PF",
-          "teacher": "AJT",
-          "room": "411"
+          "teacher": "MHN",
+          "room": "404"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "IEE",
-          "teacher": "MTS",
-          "room": "410"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "410"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "1001"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PF",
-          "teacher": "AJT",
-          "room": "409"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "1F": {
-      "Saturday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "903"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "GE",
-          "teacher": "Ataur",
-          "room": "611"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "MED",
-          "teacher": "MA",
-          "room": "608"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "IEE",
-          "teacher": "MTS",
-          "room": "903"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PF",
-          "teacher": "NBH",
-          "room": "901"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IEEL",
-          "teacher": "MTS",
-          "room": "506"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 10:10 AM",
-          "subject": "FBL",
-          "teacher": "MAWLA",
-          "room": "405"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "PFL",
-          "teacher": "NBH",
-          "room": "904"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DIC",
-          "teacher": "ABSAR",
-          "room": "903"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "GE",
-          "teacher": "Ataur",
-          "room": "611"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "IEE",
-          "teacher": "MTS",
+          "teacher": "MRRC",
           "room": "901"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CFE",
-          "teacher": "MFF",
-          "room": "1003"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DIC",
+          "teacher": "KLD",
+          "room": "910"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PF",
-          "teacher": "NBH",
-          "room": "410"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "IEE",
+          "teacher": "MRRC",
+          "room": "903"
         }
       ],
       "Thursday": [],
@@ -670,96 +294,96 @@
     "2A": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ICMP",
-          "teacher": "DAB",
-          "room": "404"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "EDC",
-          "teacher": "AIR",
-          "room": "1002"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "EE",
-          "teacher": "AWAL",
-          "room": "902"
+          "teacher": "TMH",
+          "room": "410"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ICMP",
-          "teacher": "DAB",
-          "room": "404"
+          "teacher": "NME",
+          "room": "409"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
+          "time": "02:30 PM - 05:30 PM",
           "subject": "PHYL",
           "teacher": "NJS",
           "room": "505"
         }
       ],
-      "Monday": [
+      "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DSL",
-          "teacher": "FSC",
-          "room": "608"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DS",
-          "teacher": "FSC",
-          "room": "409"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "CPL",
           "teacher": "MHN",
-          "room": "904"
+          "room": "606"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DS",
+          "teacher": "FSC",
+          "room": "605"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "EE",
+          "teacher": "TMH",
+          "room": "410"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "EDC",
+          "teacher": "MTS",
+          "room": "404"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ICMP",
+          "teacher": "NME",
+          "room": "510"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DS",
+          "teacher": "FSC",
+          "room": "610"
         }
       ],
       "Tuesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DS",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DMNT",
           "teacher": "FSC",
           "room": "410"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DMNT",
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "DSL",
           "teacher": "FSC",
-          "room": "610"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "EDCL",
-          "teacher": "JBA",
-          "room": "508"
+          "room": "601"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "EDC",
-          "teacher": "AIR",
-          "room": "901"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "EDCL",
+          "teacher": "MTS",
+          "room": "506"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "EE",
-          "teacher": "AWAL",
-          "room": "902"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DMNT",
           "teacher": "FSC",
-          "room": "410"
+          "room": "408"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "EDC",
+          "teacher": "MTS",
+          "room": "404"
         }
       ],
       "Thursday": [],
@@ -768,73 +392,73 @@
     "2B": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "EE",
+          "teacher": "TMH",
+          "room": "410"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "ICMP",
           "teacher": "NME",
-          "room": "409"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "EDC",
-          "teacher": "AIR",
-          "room": "1002"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DMNT",
-          "teacher": "ST",
-          "room": "406"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "PHYL",
-          "teacher": "NJS",
-          "room": "505"
+          "room": "611"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DS",
           "teacher": "FSC",
-          "room": "611"
+          "room": "605"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "EE",
+          "teacher": "TMH",
+          "room": "410"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CPL",
+          "teacher": "MHN",
+          "room": "909"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
           "subject": "DSL",
           "teacher": "FSC",
-          "room": "608"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DMNT",
-          "teacher": "ST",
-          "room": "612"
+          "room": "601"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "EE",
-          "teacher": "IFTEKAR MIA",
-          "room": "1001"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "EDC",
+          "teacher": "JUA",
+          "room": "613"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DS",
+          "teacher": "FSC",
+          "room": "605"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "ICMP",
           "teacher": "NME",
-          "room": "404"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CPL",
-          "teacher": "MHN",
-          "room": "606"
+          "room": "510"
         }
       ],
       "Tuesday": [
         {
-          "time": "01:30 PM - 04:00 PM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DMNT",
+          "teacher": "FSC",
+          "room": "613"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
           "subject": "EDCL",
           "teacher": "MRRC",
           "room": "506"
@@ -842,22 +466,22 @@
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DS",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "EDC",
+          "teacher": "JUA",
+          "room": "613"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DMNT",
           "teacher": "FSC",
           "room": "610"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "EDC",
-          "teacher": "AIR",
-          "room": "901"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "EE",
-          "teacher": "IFTEKAR MIA",
-          "room": "910"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "PHYL",
+          "teacher": "NJS",
+          "room": "505"
         }
       ],
       "Thursday": [],
@@ -866,96 +490,96 @@
     "2C": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "ICMP",
-          "teacher": "NME",
-          "room": "409"
+          "teacher": "MIHIR",
+          "room": "411"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "EDC",
-          "teacher": "AIR",
-          "room": "1002"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "DSL",
-          "teacher": "MHE",
-          "room": "905"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DS",
-          "teacher": "MHE",
-          "room": "404"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "EE",
+          "teacher": "TMH",
+          "room": "410"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "EDCL",
-          "teacher": "RSN",
-          "room": "508"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "EE",
+          "teacher": "TMH",
+          "room": "410"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DMNT",
-          "teacher": "ST",
-          "room": "612"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DSL",
+          "teacher": "AJT",
+          "room": "608"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CPL",
+          "teacher": "MHN",
+          "room": "909"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "EE",
-          "teacher": "IFTEKAR MIA",
-          "room": "1001"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "EDC",
+          "teacher": "JUA",
+          "room": "613"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ICMP",
-          "teacher": "NME",
-          "room": "404"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DMNT",
+          "teacher": "ST",
+          "room": "410"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DS",
+          "teacher": "AJT",
+          "room": "605"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DMNT",
-          "teacher": "ST",
-          "room": "408"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ICMP",
+          "teacher": "MIHIR",
+          "room": "901"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "PHYL",
           "teacher": "NJS",
           "room": "505"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CPL",
-          "teacher": "MHN",
-          "room": "608"
         }
       ],
       "Wednesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DS",
-          "teacher": "MHE",
-          "room": "510"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "EDC",
-          "teacher": "AIR",
-          "room": "901"
+          "teacher": "JUA",
+          "room": "613"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "EE",
-          "teacher": "IFTEKAR MIA",
-          "room": "910"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DMNT",
+          "teacher": "ST",
+          "room": "410"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DS",
+          "teacher": "AJT",
+          "room": "611"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "EDCL",
+          "teacher": "MRRC",
+          "room": "506"
         }
       ],
       "Thursday": [],
@@ -964,96 +588,96 @@
     "2D": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ICMP",
-          "teacher": "NP",
-          "room": "406"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "CPL",
+          "teacher": "MFF",
+          "room": "606"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ICMP",
+          "teacher": "DIL AFROZE",
+          "room": "613"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DSL",
+          "teacher": "AJT",
+          "room": "601"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "1003"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "EDCL",
+          "teacher": "MTS",
+          "room": "508"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DS",
-          "teacher": "MHE",
-          "room": "404"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
+          "teacher": "YOUSUF",
+          "room": "612"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ICMP",
+          "teacher": "DIL AFROZE",
+          "room": "613"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DS",
+          "teacher": "AJT",
+          "room": "610"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "EDC",
           "teacher": "JUA",
           "room": "613"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ICMP",
-          "teacher": "NP",
-          "room": "612"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "PHYL",
-          "teacher": "NJS",
-          "room": "505"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DMNT",
+          "teacher": "ST",
+          "room": "410"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "903"
+          "teacher": "ST",
+          "room": "409"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "DSL",
-          "teacher": "MHE",
-          "room": "905"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "DS",
-          "teacher": "MHE",
-          "room": "404"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "CPL",
-          "teacher": "MHN",
-          "room": "608"
+          "teacher": "AJT",
+          "room": "613"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "EE",
+          "teacher": "YOUSUF",
+          "room": "605"
+        },
+        {
+          "time": "10:00 AM - 11:30 AM",
           "subject": "EDC",
           "teacher": "JUA",
           "room": "613"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "EDCL",
-          "teacher": "ASIF",
-          "room": "506"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "PHYL",
+          "teacher": "NJS",
+          "room": "505"
         }
       ],
       "Thursday": [],
@@ -1062,96 +686,96 @@
     "2E": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "DMNT",
+          "teacher": "RM",
+          "room": "1004"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "EDC",
+          "teacher": "AIR",
+          "room": "1003"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ICMP",
-          "teacher": "NP",
-          "room": "406"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CPL",
-          "teacher": "FJD",
-          "room": "909"
+          "teacher": "DIL AFROZE",
+          "room": "613"
         }
       ],
       "Sunday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
+          "teacher": "YOUSUF",
+          "room": "612"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "1003"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ICMP",
+          "teacher": "DIL AFROZE",
+          "room": "613"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DS",
+          "teacher": "MHE",
+          "room": "411"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "EDC",
-          "teacher": "JUA",
-          "room": "613"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "CPL",
+          "teacher": "MFF",
+          "room": "909"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ICMP",
-          "teacher": "NP",
-          "room": "612"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "EDCL",
-          "teacher": "MI",
-          "room": "508"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "PHYL",
+          "teacher": "NJS",
+          "room": "505"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "1004"
+          "teacher": "RM",
+          "room": "902"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DSL",
+          "teacher": "MHE",
+          "room": "905"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
           "subject": "DS",
-          "teacher": "KMN",
-          "room": "902"
+          "teacher": "MHE",
+          "room": "901"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DSL",
-          "teacher": "KMN",
-          "room": "909"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "EE",
+          "teacher": "YOUSUF",
+          "room": "605"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "EDC",
-          "teacher": "JUA",
-          "room": "613"
+          "teacher": "AIR",
+          "room": "409"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DS",
-          "teacher": "KMN",
-          "room": "902"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "PHYL",
-          "teacher": "NJS",
-          "room": "505"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "EDCL",
+          "teacher": "ASIF",
+          "room": "508"
         }
       ],
       "Thursday": [],
@@ -1160,96 +784,96 @@
     "2F": {
       "Saturday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DMNT",
+          "teacher": "RM",
+          "room": "1004"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "EDC",
+          "teacher": "AIR",
+          "room": "1003"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "ICMP",
-          "teacher": "MIHIR",
-          "room": "612"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "CPL",
-          "teacher": "FJD",
-          "room": "909"
+          "teacher": "DIL AFROZE",
+          "room": "613"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "ICMP",
-          "teacher": "MIHIR",
-          "room": "611"
-        },
-        {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "EE",
-          "teacher": "TMH",
-          "room": "408"
+          "teacher": "YOUSUF",
+          "room": "612"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "1001"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ICMP",
+          "teacher": "DIL AFROZE",
+          "room": "613"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DS",
-          "teacher": "FJD",
-          "room": "903"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "PHYL",
+          "teacher": "NJS",
+          "room": "505"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "EDCL",
-          "teacher": "MTS",
-          "room": "506"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "CPL",
+          "teacher": "MFF",
+          "room": "909"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "EDC",
-          "teacher": "MTS",
-          "room": "411"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DSL",
+          "teacher": "MHE",
+          "room": "905"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DS",
+          "teacher": "MHE",
+          "room": "901"
         }
       ],
       "Tuesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DS",
-          "teacher": "FJD",
-          "room": "903"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DMNT",
+          "teacher": "RM",
+          "room": "902"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DMNT",
-          "teacher": "MFF",
-          "room": "411"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "EDCL",
+          "teacher": "TASNIM",
+          "room": "508"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DSL",
-          "teacher": "FJD",
-          "room": "606"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "PHYL",
-          "teacher": "NJS",
-          "room": "505"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "EDC",
-          "teacher": "MTS",
-          "room": "408"
+          "teacher": "AIR",
+          "room": "409"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "EE",
+          "teacher": "YOUSUF",
+          "room": "605"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DS",
+          "teacher": "MHE",
+          "room": "510"
         }
       ],
       "Thursday": [],
@@ -1258,84 +882,90 @@
     "3A": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OOP",
-          "teacher": "SMAI",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CEng",
+          "teacher": "Rumana",
           "room": "612"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CENG",
-          "teacher": "ALAMGIR",
-          "room": "1001"
-        },
-        {
-          "time": "01:30 PM - 03:10 PM",
-          "subject": "BS",
-          "teacher": "AZMAIN",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DEPT",
+          "teacher": "NM",
           "room": "406"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CGVA",
-          "teacher": "JU",
-          "room": "613"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "OOP",
+          "teacher": "SMAI",
+          "room": "610"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "DEPTL",
-          "teacher": "ASIF",
-          "room": "508"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "OOPL",
+          "teacher": "SMAI",
+          "room": "606"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "NM",
+          "teacher": "ST",
+          "room": "606"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "CGVA",
-          "teacher": "JU",
-          "room": "610"
+          "teacher": "AU",
+          "room": "903"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DEPT",
-          "teacher": "JUA",
-          "room": "613"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IP",
-          "teacher": "MTH",
-          "room": "905"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "DEPTL",
+          "teacher": "KMAY",
+          "room": "506"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OOP",
-          "teacher": "SMAI",
-          "room": "613"
+          "time": "10:00 AM - 12:00 PM",
+          "subject": "BS",
+          "teacher": "AZMAIN",
+          "room": "1001"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "OOPL",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OOP",
           "teacher": "SMAI",
-          "room": "601"
+          "room": "610"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "DEPT",
+          "teacher": "NM",
+          "room": "404"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DEPT",
-          "teacher": "JUA",
-          "room": "613"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CGVA",
+          "teacher": "AU",
+          "room": "410"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "NM",
-          "teacher": "TDM",
-          "room": "608"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "IP",
+          "teacher": "NAK",
+          "room": "604"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "IP",
+          "teacher": "NAK",
+          "room": "604"
         }
       ],
       "Thursday": [],
@@ -1344,84 +974,84 @@
     "3B": {
       "Saturday": [
         {
-          "time": "10:10 AM - 11:50 AM",
-          "subject": "BS",
-          "teacher": "AZMAIN",
-          "room": "403"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "DEPTL",
+          "teacher": "MTS",
+          "room": "506"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DEPT",
-          "teacher": "NM",
-          "room": "902"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "IP",
+          "teacher": "NAK",
+          "room": "608"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "CENG",
-          "teacher": "ALAMGIR",
-          "room": "1001"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "NM",
+          "teacher": "ST",
+          "room": "606"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "CGVA",
-          "teacher": "JU",
-          "room": "613"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OOP",
+          "teacher": "AD",
+          "room": "510"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "OOPL",
-          "teacher": "EAS",
-          "room": "410"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CGVA",
+          "teacher": "FORKAN",
+          "room": "611"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CGVA",
-          "teacher": "JU",
-          "room": "610"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "OOPL",
+          "teacher": "AD",
+          "room": "608"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "OOP",
-          "teacher": "EAS",
-          "room": "1001"
+          "teacher": "AD",
+          "room": "411"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OOP",
-          "teacher": "EAS",
-          "room": "910"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DEPT",
+          "teacher": "MTS",
+          "room": "410"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "NM",
-          "teacher": "TDM",
-          "room": "608"
+          "time": "12:00 PM - 02:00 PM",
+          "subject": "BS",
+          "teacher": "AZMAIN",
+          "room": "1001"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CGVA",
+          "teacher": "FORKAN",
+          "room": "611"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DEPTL",
-          "teacher": "ASIF",
-          "room": "508"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CEng",
+          "teacher": "Rumana",
+          "room": "612"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "IP",
-          "teacher": "MTH",
-          "room": "905"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DEPT",
-          "teacher": "NM",
-          "room": "406"
+          "teacher": "MTS",
+          "room": "610"
         }
       ],
       "Thursday": [],
@@ -1430,84 +1060,84 @@
     "3C": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CENG",
-          "teacher": "ALAMGIR",
+          "time": "09:00 AM - 11:00 AM",
+          "subject": "BS",
+          "teacher": "SN",
+          "room": "510"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "CEng",
+          "teacher": "Alamgir",
           "room": "1001"
         },
         {
-          "time": "11:50 AM - 01:30 PM",
-          "subject": "BS",
-          "teacher": "AZMAIN",
-          "room": "403"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "04:00 PM - 05:30 PM",
           "subject": "DEPT",
           "teacher": "NM",
-          "room": "902"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "CGVA",
-          "teacher": "WALI",
-          "room": "510"
+          "room": "406"
         }
       ],
       "Sunday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OOP",
-          "teacher": "RA",
-          "room": "613"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "OOPL",
+          "teacher": "AD",
+          "room": "608"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "OOPL",
-          "teacher": "RA",
-          "room": "904"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "IP",
+          "teacher": "AVISHEK",
+          "room": "905"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OOP",
-          "teacher": "RA",
-          "room": "411"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "NM",
+          "teacher": "TMC",
+          "room": "1005"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "NM",
-          "teacher": "TDM",
-          "room": "604"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OOP",
+          "teacher": "AD",
+          "room": "409"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CGVA",
+          "teacher": "WALI",
+          "room": "612"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CGVA",
-          "teacher": "WALI",
-          "room": "510"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OOP",
+          "teacher": "AD",
+          "room": "910"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IP",
-          "teacher": "AVISHEK CHOW",
-          "room": "905"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DEPT",
+          "teacher": "NM",
+          "room": "404"
         }
       ],
       "Wednesday": [
         {
-          "time": "11:00 AM - 01:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "DEPTL",
-          "teacher": "TASNIM",
-          "room": "508"
+          "teacher": "SAJIA",
+          "room": "506"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DEPT",
-          "teacher": "NM",
-          "room": "406"
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "CGVA",
+          "teacher": "WALI",
+          "room": "612"
         }
       ],
       "Thursday": [],
@@ -1516,84 +1146,84 @@
     "3D": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CENG",
-          "teacher": "INZAMAM",
-          "room": "1004"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CEng",
+          "teacher": "Alamgir",
+          "room": "1001"
         },
         {
-          "time": "12:15 PM - 01:55 PM",
+          "time": "11:30 AM - 01:30 PM",
           "subject": "BS",
           "teacher": "SN",
-          "room": "613"
+          "room": "510"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "DEPT",
           "teacher": "NM",
-          "room": "902"
+          "room": "406"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "OOP",
           "teacher": "RA",
-          "room": "1002"
+          "room": "610"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "IP",
-          "teacher": "AVISHEK CHOW",
-          "room": "606"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "OOPL",
+          "teacher": "RA",
+          "room": "904"
         }
       ],
       "Monday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CGVA",
-          "teacher": "ABSAR",
-          "room": "1004"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "NM",
+          "teacher": "YR",
+          "room": "909"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "OOPL",
-          "teacher": "RA",
-          "room": "606"
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "CGVA",
+          "teacher": "WALI",
+          "room": "612"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DEPTL",
-          "teacher": "KMAY",
-          "room": "506"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "IP",
+          "teacher": "AVISHEK",
+          "room": "608"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CGVA",
-          "teacher": "ABSAR",
-          "room": "901"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "OOP",
-          "teacher": "RA",
-          "room": "405"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DEPT",
+          "teacher": "NM",
+          "room": "404"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "NM",
-          "teacher": "TASMIN",
-          "room": "905"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "DEPTL",
+          "teacher": "SAJIA",
+          "room": "508"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DEPT",
-          "teacher": "NM",
-          "room": "406"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OOP",
+          "teacher": "RA",
+          "room": "901"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CGVA",
+          "teacher": "WALI",
+          "room": "612"
         }
       ],
       "Thursday": [],
@@ -1602,170 +1232,168 @@
     "3E": {
       "Saturday": [
         {
-          "time": "08:30 AM - 10:10 AM",
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "CGVA",
+          "teacher": "KLD",
+          "room": "910"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DEPT",
+          "teacher": "HASAN",
+          "room": "404"
+        },
+        {
+          "time": "01:30 PM - 03:30 PM",
           "subject": "BS",
           "teacher": "SN",
-          "room": "613"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CENG",
-          "teacher": "INZAMAM",
-          "room": "1004"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CGVA",
-          "teacher": "WALI",
           "room": "510"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "OOPL",
-          "teacher": "KMN",
-          "room": "909"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CGVA",
+          "teacher": "KLD",
+          "room": "910"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "NM",
-          "teacher": "THA",
-          "room": "1008"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OOP",
+          "teacher": "RA",
+          "room": "610"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DEPT",
+          "teacher": "HASAN",
+          "room": "404"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "IP",
-          "teacher": "MFF",
-          "room": "1008"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CENG",
+          "teacher": "IMON",
+          "room": "405"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OOP",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "IP",
+          "teacher": "ALVEE",
+          "room": "1005"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "OOPL",
           "teacher": "RA",
-          "room": "409"
+          "room": "904"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "CGVA",
-          "teacher": "WALI",
-          "room": "510"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "DEPTL",
+          "teacher": "SAJIA",
+          "room": "506"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DEPT",
-          "teacher": "MTS",
-          "room": "901"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "OOP",
           "teacher": "RA",
-          "room": "910"
+          "room": "605"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DEPT",
-          "teacher": "MTS",
-          "room": "611"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "DEPTL",
-          "teacher": "TASNIM",
-          "room": "508"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "NM",
+          "teacher": "MAHFUZA",
+          "room": "905"
         }
       ],
+      "Wednesday": [],
       "Thursday": [],
       "Friday": []
     },
     "3F": {
       "Saturday": [
         {
-          "time": "10:10 AM - 11:50 AM",
-          "subject": "BS",
-          "teacher": "SN",
-          "room": "613"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DEPT",
+          "teacher": "HASAN",
+          "room": "404"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "CENG",
-          "teacher": "INZAMAM",
-          "room": "1002"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "OOPL",
+          "teacher": "KMN",
+          "room": "909"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DEPT",
-          "teacher": "MI",
-          "room": "902"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "OOPL",
-          "teacher": "KMN",
-          "room": "909"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "IP",
-          "teacher": "AVISHEK CHOW",
-          "room": "1008"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "CGVA",
-          "teacher": "ABSAR",
-          "room": "1002"
+          "teacher": "KLD",
+          "room": "510"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "NM",
-          "teacher": "YR",
-          "room": "905"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DEPTL",
+          "teacher": "MTS",
+          "room": "506"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "DEPT",
+          "teacher": "HASAN",
+          "room": "404"
         }
       ],
+      "Monday": [],
       "Tuesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DEPTL",
-          "teacher": "CFK",
-          "room": "508"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "IP",
+          "teacher": "IMTIAZ",
+          "room": "601"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CGVA",
+          "teacher": "KLD",
+          "room": "1003"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "OOP",
           "teacher": "KMN",
-          "room": "902"
+          "room": "901"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DEPT",
-          "teacher": "MI",
-          "room": "902"
+          "time": "02:30 PM - 04:30 PM",
+          "subject": "BS",
+          "teacher": "AZMAIN",
+          "room": "1001"
         }
       ],
       "Wednesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "NM",
+          "teacher": "IMTIAZ",
+          "room": "904"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "OOP",
           "teacher": "KMN",
           "room": "1003"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CGVA",
-          "teacher": "ABSAR",
-          "room": "1003"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "CENG",
+          "teacher": "TASNIM R",
+          "room": "901"
         }
       ],
       "Thursday": [],
@@ -1774,90 +1402,90 @@
     "4A": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "BFE",
-          "teacher": "JA",
-          "room": "903"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DBMS",
+          "teacher": "NAK",
+          "room": "405"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "ALGOL",
-          "teacher": "TDM",
-          "room": "606"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "BME",
+          "teacher": "JA",
+          "room": "1002"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "MML",
+          "teacher": "MHE",
+          "room": "503"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "ALGO",
-          "teacher": "TH",
-          "room": "411"
-        },
-        {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "MM",
           "teacher": "FORHAD",
-          "room": "910"
+          "room": "408"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DBMS",
-          "teacher": "NAK",
-          "room": "613"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BME",
+          "teacher": "JA",
+          "room": "409"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MM",
-          "teacher": "FORHAD",
-          "room": "902"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "MLADE",
           "teacher": "AKK",
-          "room": "510"
+          "room": "411"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "BFE",
-          "teacher": "JA",
-          "room": "406"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DBMS",
+          "teacher": "NAK",
+          "room": "409"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
+          "time": "02:30 PM - 05:30 PM",
           "subject": "DBMSL",
-          "teacher": "MRI",
-          "room": "608"
+          "teacher": "NAK",
+          "room": "606"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "ALGO",
-          "teacher": "TH",
+          "teacher": "NR",
           "room": "408"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "MLADE",
           "teacher": "AKK",
-          "room": "610"
+          "room": "410"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "ALGOL",
+          "teacher": "NR",
+          "room": "604"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "MML",
-          "teacher": "CFK",
-          "room": "503"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "MM",
+          "teacher": "FORHAD",
+          "room": "406"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DBMS",
-          "teacher": "NAK",
-          "room": "408"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ALGO",
+          "teacher": "NR",
+          "room": "901"
         }
       ],
       "Thursday": [],
@@ -1866,90 +1494,90 @@
     "4B": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "ALGO",
-          "teacher": "TH",
-          "room": "404"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "BFE",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "BME",
           "teacher": "JA",
-          "room": "903"
+          "room": "1002"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DBMS",
-          "teacher": "AD",
-          "room": "408"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ALGO",
-          "teacher": "TH",
-          "room": "903"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MM",
-          "teacher": "FORHAD",
-          "room": "612"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "ALGOL",
-          "teacher": "TDM",
-          "room": "608"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "MM",
-          "teacher": "FORHAD",
-          "room": "902"
-        },
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MLADE",
-          "teacher": "AKK",
-          "room": "510"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "MML",
           "teacher": "MHE",
           "room": "503"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "BFE",
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "ALGOL",
+          "teacher": "MHN",
+          "room": "904"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MM",
+          "teacher": "FORHAD",
+          "room": "408"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ALGO",
+          "teacher": "MHE",
+          "room": "411"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "MLADE",
+          "teacher": "AKK",
+          "room": "510"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BME",
           "teacher": "JA",
-          "room": "901"
+          "room": "409"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DBMSL",
+          "teacher": "RA",
+          "room": "608"
         }
       ],
       "Tuesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MLADE",
+          "teacher": "AKK",
+          "room": "411"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DBMS",
-          "teacher": "AD",
-          "room": "408"
+          "teacher": "RA",
+          "room": "510"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MLADE",
-          "teacher": "AKK",
-          "room": "611"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MM",
+          "teacher": "FORHAD",
+          "room": "406"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "DBMSL",
-          "teacher": "AD",
-          "room": "604"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ALGO",
+          "teacher": "MHE",
+          "room": "510"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DBMS",
+          "teacher": "RA",
+          "room": "409"
         }
       ],
       "Thursday": [],
@@ -1958,90 +1586,90 @@
     "4C": {
       "Saturday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "BFE",
-          "teacher": "JA",
-          "room": "903"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "ALGOL",
+          "teacher": "NBH",
+          "room": "608"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "MML",
-          "teacher": "MRRC",
-          "room": "03"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BME",
+          "teacher": "AYESHA H",
+          "room": "1002"
         }
       ],
       "Sunday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "ALGO",
-          "teacher": "NR",
-          "room": "410"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "DBMSL",
+          "teacher": "MRI",
+          "room": "905"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "ALGOL",
-          "teacher": "NR",
-          "room": "606"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "MLADE",
+          "teacher": "AKK",
+          "room": "404"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DBMS",
+          "teacher": "MRI",
+          "room": "1001"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DBMS",
-          "teacher": "AD",
-          "room": "410"
+          "teacher": "MRI",
+          "room": "411"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MM",
-          "teacher": "MRRC",
-          "room": "910"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "MLADE",
-          "teacher": "AKK",
-          "room": "510"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "BFE",
-          "teacher": "JA",
-          "room": "901"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MML",
+          "teacher": "KMAY",
+          "room": "503"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ALGO",
-          "teacher": "NR",
-          "room": "409"
+          "teacher": "NBH",
+          "room": "411"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "MM",
-          "teacher": "MRRC",
-          "room": "1001"
+          "teacher": "KMAY",
+          "room": "902"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DBMS",
-          "teacher": "AD",
-          "room": "612"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BME",
+          "teacher": "AYESHA H",
+          "room": "1002"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DBMSL",
-          "teacher": "AD",
-          "room": "608"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ALGO",
+          "teacher": "NBH",
+          "room": "510"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "MM",
+          "teacher": "KMAY",
+          "room": "405"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
           "subject": "MLADE",
           "teacher": "AKK",
-          "room": "611"
+          "room": "605"
         }
       ],
       "Thursday": [],
@@ -2050,96 +1678,90 @@
     "4D": {
       "Saturday": [
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "ALGOL",
-          "teacher": "NR",
-          "room": "601"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "DBMSL",
+          "teacher": "MRI",
+          "room": "904"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "BFE",
-          "teacher": "ZAHID",
-          "room": "903"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "MLADE",
-          "teacher": "AU",
-          "room": "611"
+          "teacher": "AMAN",
+          "room": "610"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BME",
+          "teacher": "AYESHA H",
+          "room": "1002"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "MM",
-          "teacher": "FORHAD",
-          "room": "910"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ALGO",
+          "teacher": "NBH",
+          "room": "411"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DBMS",
-          "teacher": "EAS",
+          "teacher": "MRI",
           "room": "1001"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ALGO",
-          "teacher": "NR",
-          "room": "510"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "BFE",
-          "teacher": "ZAHID",
-          "room": "613"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "MML",
+          "teacher": "KMAY",
+          "room": "503"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MM",
-          "teacher": "FORHAD",
-          "room": "902"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "MLADE",
+          "teacher": "AMAN",
+          "room": "610"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "MML",
-          "teacher": "MHE",
-          "room": "503"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MM",
+          "teacher": "KMAY",
+          "room": "510"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MLADE",
-          "teacher": "AU",
-          "room": "610"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "DBMS",
+          "teacher": "MRI",
+          "room": "1004"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DBMSL",
-          "teacher": "EAS",
-          "room": "604"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "DBMSL",
-          "teacher": "EAS",
-          "room": "604"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BME",
+          "teacher": "AYESHA H",
+          "room": "1002"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "ALGO",
-          "teacher": "NR",
-          "room": "408"
+          "teacher": "NBH",
+          "room": "405"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DBMS",
-          "teacher": "EAS",
-          "room": "1002"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MM",
+          "teacher": "KMAY",
+          "room": "405"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "ALGOL",
+          "teacher": "IMTIAZ",
+          "room": "608"
         }
       ],
       "Thursday": [],
@@ -2148,90 +1770,90 @@
     "4E": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "DBMSL",
-          "teacher": "MRI",
-          "room": "1008"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "ALGOL",
+          "teacher": "TH",
+          "room": "601"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "MLADE",
-          "teacher": "AU",
-          "room": "611"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "DBMS",
+          "teacher": "AFROZA",
+          "room": "405"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "BFE",
-          "teacher": "ZAHID",
-          "room": "903"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BME",
+          "teacher": "JAHID",
+          "room": "1004"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "ALGOL",
-          "teacher": "FJD",
-          "room": "606"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "MML",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MM",
           "teacher": "MRRC",
-          "room": "503"
+          "room": "902"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "BFE",
-          "teacher": "ZAHID",
-          "room": "613"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BME",
+          "teacher": "JAHID",
+          "room": "1004"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "MM",
           "teacher": "MRRC",
-          "room": "1002"
+          "room": "410"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "ALGO",
-          "teacher": "FJD",
-          "room": "1003"
+          "teacher": "TH",
+          "room": "613"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "MML",
+          "teacher": "MRRC",
+          "room": "503"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "MLADE",
-          "teacher": "AU",
-          "room": "610"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "DBMSL",
+          "teacher": "ALVEE",
+          "room": "604"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ALGO",
-          "teacher": "FJD",
-          "room": "403"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DBMS",
-          "teacher": "MRI",
-          "room": "910"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "MLDE",
+          "teacher": "KLD",
+          "room": "1003"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DBMS",
-          "teacher": "MRI",
-          "room": "1002"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ALGO",
+          "teacher": "TH",
+          "room": "1003"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MM",
-          "teacher": "MRRC",
-          "room": "610"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "MLADE",
+          "teacher": "KLD",
+          "room": "613"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "DBMS",
+          "teacher": "AFROZA",
+          "room": "405"
         }
       ],
       "Thursday": [],
@@ -2240,182 +1862,90 @@
     "4F": {
       "Saturday": [
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "ALGOL",
-          "teacher": "MHN",
-          "room": "904"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "BFE",
-          "teacher": "AYESHA",
-          "room": "612"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DBMS",
-          "teacher": "NAK",
-          "room": "510"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MM",
-          "teacher": "KMAY",
-          "room": "411"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "ALGO",
-          "teacher": "MHE",
-          "room": "510"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "MML",
-          "teacher": "KMAY",
-          "room": "503"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DBMS",
-          "teacher": "NAK",
-          "room": "510"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MM",
-          "teacher": "KMAY",
-          "room": "510"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MLADE",
-          "teacher": "KLD",
-          "room": "611"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "BFE",
-          "teacher": "AYESHA",
-          "room": "612"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MLADE",
-          "teacher": "KLD",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BME",
+          "teacher": "JAHID",
           "room": "1004"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "ALGO",
-          "teacher": "MHE",
-          "room": "510"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "DBMSL",
-          "teacher": "NAK",
-          "room": "604"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "4G": {
-      "Saturday": [
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "MML",
-          "teacher": "KMAY",
-          "room": "503"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "BFE",
-          "teacher": "AYESHA",
-          "room": "612"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DBMS",
+          "teacher": "AFROZA",
+          "room": "405"
         }
       ],
       "Sunday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DBMS",
-          "teacher": "MRI",
-          "room": "901"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MML",
+          "teacher": "MRRC",
+          "room": "503"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "MM",
-          "teacher": "KMAY",
-          "room": "411"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BME",
+          "teacher": "JAHID",
+          "room": "1004"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ALGO",
-          "teacher": "FJD",
-          "room": "910"
+          "teacher": "TH",
+          "room": "406"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "DBMSL",
-          "teacher": "MRI",
-          "room": "608"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "MM",
+          "teacher": "MRRC",
+          "room": "405"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "MLADE",
-          "teacher": "KLD",
-          "room": "613"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "ALGOL",
+          "teacher": "IMTIAZ",
+          "room": "905"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DBMS",
-          "teacher": "MRI",
-          "room": "1002"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "MLADE",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MLDAE",
           "teacher": "KLD",
           "room": "613"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "ALGO",
-          "teacher": "FJD",
-          "room": "910"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "MM",
+          "teacher": "MRRC",
+          "room": "405"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "BFE",
-          "teacher": "AYESHA",
-          "room": "612"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "DBMSL",
+          "teacher": "ALVEE",
+          "room": "909"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "MM",
-          "teacher": "KMAY",
-          "room": "510"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "MLADE",
+          "teacher": "KLD",
+          "room": "1003"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "ALGOL",
-          "teacher": "FJD",
-          "room": "904"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ALGO",
+          "teacher": "TH",
+          "room": "1002"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "DBMS",
+          "teacher": "AFROZA",
+          "room": "405"
         }
       ],
       "Thursday": [],
@@ -2424,164 +1954,334 @@
     "5A": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "ISD",
           "teacher": "ATIQUR",
-          "room": "411"
+          "room": "406"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OSL",
-          "teacher": "RM",
-          "room": "904"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
-          "room": "405"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "AIL",
+          "teacher": "NR",
+          "room": "604"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "08:30 AM - 11:30 AM",
           "subject": "MAD",
           "teacher": "TMC",
-          "room": "905"
+          "room": "604"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "OS",
-          "teacher": "RM",
-          "room": "1003"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "AI",
-          "teacher": "TH",
-          "room": "404"
+          "teacher": "NR",
+          "room": "902"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "COA",
+          "teacher": "AD",
+          "room": "605"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "AI",
-          "teacher": "TH",
-          "room": "406"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OS",
-          "teacher": "RM",
-          "room": "1002"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "SAP",
-          "teacher": "AZAD",
-          "room": "611"
+          "teacher": "AU",
+          "room": "409"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "OSL",
+          "teacher": "AJT",
+          "room": "608"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "ISD",
           "teacher": "ATIQUR",
-          "room": "405"
+          "room": "406"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "AIL",
-          "teacher": "TH",
-          "room": "606"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OS",
+          "teacher": "AJT",
+          "room": "610"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "SAP",
-          "teacher": "AZAD",
-          "room": "613"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
-          "room": "510"
+          "teacher": "AU",
+          "room": "409"
         }
       ],
-      "Wednesday": [],
+      "Wednesday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "AI",
+          "teacher": "NR",
+          "room": "408"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OS",
+          "teacher": "AJT",
+          "room": "612"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "COA",
+          "teacher": "AD",
+          "room": "406"
+        }
+      ],
       "Thursday": [],
       "Friday": []
     },
     "5B": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ISD",
-          "teacher": "ATIQUR",
-          "room": "411"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "AIL",
-          "teacher": "TH",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "MAD",
+          "teacher": "TMC",
           "room": "604"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
-          "room": "405"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ISD",
+          "teacher": "ATIQUR",
+          "room": "406"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OS",
+          "teacher": "AYESHA",
+          "room": "409"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "OS",
-          "teacher": "AJT",
-          "room": "411"
+          "teacher": "AYESHA",
+          "room": "409"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "MAD",
-          "teacher": "TMC",
-          "room": "904"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "COA",
+          "teacher": "SUHI",
+          "room": "1004"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SAP",
+          "teacher": "AU",
+          "room": "902"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "AIL",
+          "teacher": "NR",
+          "room": "604"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "AI",
-          "teacher": "TH",
-          "room": "1003"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "OSL",
+          "teacher": "AJT",
+          "room": "608"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "611"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ISD",
+          "teacher": "ATIQUR",
+          "room": "406"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SAP",
+          "teacher": "AU",
+          "room": "409"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "COA",
+          "teacher": "SUHI",
+          "room": "903"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "611"
+        }
+      ],
+      "Wednesday": [],
+      "Thursday": [],
+      "Friday": []
+    },
+    "5C": {
+      "Saturday": [
+        {
+          "time": "08:30 AM - 10:00 AM",
           "subject": "OS",
-          "teacher": "AJT",
+          "teacher": "SHUHENA",
+          "room": "404"
+        },
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ISD",
+          "teacher": "ATIQUR",
+          "room": "406"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "COA",
+          "teacher": "RASHED",
+          "room": "408"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OSL",
+          "teacher": "TH",
+          "room": "606"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "613"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MAD",
+          "teacher": "RM",
+          "room": "604"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "OS",
+          "teacher": "SHUHENA",
+          "room": "410"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "COA",
+          "teacher": "RASHED",
           "room": "612"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "611"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
           "subject": "SAP",
           "teacher": "AZAD",
-          "room": "611"
+          "room": "613"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "AIL",
+          "teacher": "TH",
+          "room": "904"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ISD",
           "teacher": "ATIQUR",
-          "room": "405"
+          "room": "406"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SAP",
+          "teacher": "AZAD",
           "room": "613"
+        }
+      ],
+      "Wednesday": [],
+      "Thursday": [],
+      "Friday": []
+    },
+    "5D": {
+      "Saturday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "COA",
+          "teacher": "RASHED",
+          "room": "408"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ISD",
+          "teacher": "REFAZ",
+          "room": "903"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "613"
+        }
+      ],
+      "Sunday": [],
+      "Monday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "AIL",
+          "teacher": "TH",
+          "room": "904"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "COA",
+          "teacher": "RASHED",
+          "room": "612"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "AI",
+          "teacher": "JAMSHED",
+          "room": "611"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "SAP",
+          "teacher": "AZAD",
+          "room": "613"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OSL",
+          "teacher": "MFF",
+          "room": "606"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
           "subject": "SAP",
           "teacher": "AZAD",
           "room": "613"
@@ -2589,200 +2289,304 @@
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "AI",
-          "teacher": "TH",
-          "room": "411"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "OS",
+          "teacher": "MFF",
+          "room": "1002"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OSL",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MAD",
           "teacher": "RM",
-          "room": "606"
+          "room": "604"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "ISD",
+          "teacher": "REFAZ",
+          "room": "910"
         }
       ],
       "Thursday": [],
       "Friday": []
     },
-    "5C1": {
+    "5E": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "MAD",
-          "teacher": "TMC",
-          "room": "905"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SAP",
+          "teacher": "JALAL",
+          "room": "605"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "COA",
-          "teacher": "MAHBUBUL",
-          "room": "405"
+          "teacher": "RASHED",
+          "room": "408"
         }
       ],
       "Sunday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OS",
-          "teacher": "AJT",
-          "room": "611"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SAP",
-          "teacher": "FORKAN",
-          "room": "610"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OS",
-          "teacher": "AJT",
-          "room": "410"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "AI",
-          "teacher": "TASMIN",
-          "room": "406"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "ISD",
-          "teacher": "TMC",
-          "room": "902"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "AIL",
-          "teacher": "RA",
-          "room": "1008"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
-          "room": "510"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SAP",
-          "teacher": "FORKAN",
-          "room": "610"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ISD",
-          "teacher": "TMC",
-          "room": "910"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "AI",
-          "teacher": "TASMIN",
+          "teacher": "MISKAT",
           "room": "1001"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OS",
+          "teacher": "MFF",
+          "room": "910"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SAP",
+          "teacher": "JALAL",
+          "room": "613"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "ISD",
+          "teacher": "ESIKA",
+          "room": "1002"
+        },
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "AI",
+          "teacher": "MISKAT",
+          "room": "1001"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OS",
+          "teacher": "MFF",
+          "room": "910"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "COA",
+          "teacher": "RASHED",
+          "room": "612"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "OSL",
-          "teacher": "AJT",
+          "teacher": "MFF",
+          "room": "606"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "ISD",
+          "teacher": "ESIKA",
+          "room": "405"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "MAD",
+          "teacher": "RM",
+          "room": "608"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "AIL",
+          "teacher": "MTH",
           "room": "606"
         }
       ],
       "Thursday": [],
       "Friday": []
     },
-    "5C2": {
+    "5F": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "OS",
+          "teacher": "SHUHENA",
+          "room": "605"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "OSL",
-          "teacher": "AJT",
-          "room": "606"
+          "teacher": "MFF",
+          "room": "1005"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "MAD",
-          "teacher": "RM",
-          "room": "1008"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SAP",
+          "teacher": "JALAL",
+          "room": "605"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "04:00 PM - 05:30 PM",
           "subject": "COA",
-          "teacher": "MAHBUBUL",
+          "teacher": "AFROZA",
           "room": "405"
         }
       ],
       "Sunday": [
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "OS",
-          "teacher": "AJT",
-          "room": "611"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "AI",
+          "teacher": "MISKAT",
+          "room": "405"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "OS",
+          "teacher": "SHUHENA",
+          "room": "405"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
           "subject": "SAP",
-          "teacher": "FORKAN",
-          "room": "610"
+          "teacher": "JALAL",
+          "room": "613"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "OS",
-          "teacher": "AJT",
-          "room": "410"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "AI",
-          "teacher": "TASMIN",
-          "room": "406"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "ISD",
-          "teacher": "TMC",
-          "room": "902"
+          "teacher": "ESIKA",
+          "room": "1002"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "AIL",
-          "teacher": "ST",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MAD",
+          "teacher": "AVISHEK",
           "room": "604"
         }
       ],
       "Tuesday": [
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "COA",
-          "teacher": "MAHBUBUL",
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "AI",
+          "teacher": "MISKAT",
           "room": "510"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SAP",
-          "teacher": "FORKAN",
-          "room": "610"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "OS",
+          "teacher": "MFF",
+          "room": "510"
         }
       ],
       "Wednesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ISD",
-          "teacher": "TMC",
-          "room": "910"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "AIL",
+          "teacher": "MTH",
+          "room": "604"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "AI",
-          "teacher": "TASMIN",
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "COA",
+          "teacher": "AFROZA",
+          "room": "405"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "ISD",
+          "teacher": "ESIKA",
+          "room": "1002"
+        }
+      ],
+      "Thursday": [],
+      "Friday": []
+    },
+    "5G": {
+      "Saturday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "OS",
+          "teacher": "SHUHENA",
+          "room": "405"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SAP",
+          "teacher": "AU",
           "room": "1001"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "OS",
+          "teacher": "SHUHENA",
+          "room": "405"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "MAD",
+          "teacher": "AVISHEK",
+          "room": "905"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "COA",
+          "teacher": "TASMIN",
+          "room": "901"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "AI",
+          "teacher": "MISKAT",
+          "room": "1002"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "AIL",
+          "teacher": "MTH",
+          "room": "604"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "AI",
+          "teacher": "MISKAT",
+          "room": "1004"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ISD",
+          "teacher": "ESIKA",
+          "room": "1003"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "OSL",
+          "teacher": "THA",
+          "room": "909"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "COA",
+          "teacher": "TASMIN",
+          "room": "408"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "ISD",
+          "teacher": "ESIKA",
+          "room": "408"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "SAP",
+          "teacher": "AU",
+          "room": "404"
         }
       ],
       "Thursday": [],
@@ -2791,96 +2595,102 @@
     "6A": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "DC",
           "teacher": "FK",
-          "room": "405"
+          "room": "610"
         },
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "PME",
-          "teacher": "TMF",
+          "teacher": "TAMIM",
           "room": "910"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CCS",
-          "teacher": "ATIQUR",
-          "room": "411"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SDP",
+          "teacher": "THA",
+          "room": "905"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CN",
-          "teacher": "SMAI",
-          "room": "612"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SDP",
+          "teacher": "THA",
+          "room": "905"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "CCS",
+          "teacher": "AYESHA",
+          "room": "409"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CN",
-          "teacher": "SMAI",
-          "room": "612"
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "SEL",
+          "teacher": "NBH",
+          "room": "606"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CNL",
-          "teacher": "SMAI",
-          "room": "601"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "SE",
+          "teacher": "MTH",
+          "room": "404"
         },
         {
-          "time": "01:30 PM - 02:20 PM",
-          "subject": "SDP",
-          "teacher": "THA",
-          "room": "901"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CCS",
+          "teacher": "AYESHA",
+          "room": "409"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "08:30 AM - 09:30 AM",
           "subject": "SDP",
           "teacher": "THA",
-          "room": "604"
+          "room": "905"
+        },
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "CN",
+          "teacher": "SMAI",
+          "room": "610"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "CNL",
+          "teacher": "SMAI",
+          "room": "601"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "DC",
           "teacher": "FK",
-          "room": "612"
+          "room": "610"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CCS",
-          "teacher": "ATIQUR",
-          "room": "405"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "SE",
-          "teacher": "NR",
-          "room": "409"
+          "teacher": "MTH",
+          "room": "405"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "PME",
-          "teacher": "TMF",
-          "room": "405"
+          "teacher": "TAMIM",
+          "room": "902"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
-          "teacher": "NR",
-          "room": "408"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SEL",
-          "teacher": "NR",
-          "room": "601"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CN",
+          "teacher": "SMAI",
+          "room": "612"
         }
       ],
       "Thursday": [],
@@ -2889,95 +2699,95 @@
     "6B": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DC",
           "teacher": "FK",
-          "room": "405"
+          "room": "610"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "PME",
-          "teacher": "TMF",
+          "teacher": "TAMIM",
           "room": "910"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "411"
+          "teacher": "AYESHA",
+          "room": "409"
         }
       ],
       "Sunday": [
         {
-          "time": "09:45 AM - 11:00 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "1004"
+          "teacher": "AYESHA",
+          "room": "409"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
-          "teacher": "AD",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "CN",
+          "teacher": "KD",
           "room": "406"
         },
         {
-          "time": "02:20 PM - 03:10 PM",
-          "subject": "SDP",
-          "teacher": "THA",
-          "room": "901"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SE",
+          "teacher": "NBH",
+          "room": "612"
         }
       ],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CN",
-          "teacher": "NAK",
-          "room": "411"
+          "time": "09:30 AM - 10:30 AM",
+          "subject": "SDP",
+          "teacher": "THA",
+          "room": "905"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "SE",
-          "teacher": "AD",
-          "room": "408"
+          "teacher": "NBH",
+          "room": "903"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "CNL",
-          "teacher": "NAK",
-          "room": "601"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CN",
+          "teacher": "KD",
+          "room": "404"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CN",
-          "teacher": "NAK",
-          "room": "410"
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "SDP",
+          "teacher": "THA",
+          "room": "905"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DC",
           "teacher": "FK",
-          "room": "612"
+          "room": "605"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SEL",
+          "teacher": "NBH",
+          "room": "909"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "SDP",
-          "teacher": "THA",
-          "room": "604"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "PME",
-          "teacher": "TMF",
-          "room": "405"
+          "teacher": "TAMIM",
+          "room": "902"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SEL",
-          "teacher": "NR",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "CNL",
+          "teacher": "KD",
           "room": "601"
         }
       ],
@@ -2987,395 +2797,120 @@
     "6C": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "10:30 AM - 11:30 AM",
           "subject": "SDP",
-          "teacher": "THA",
-          "room": "608"
+          "teacher": "KMN/C2",
+          "room": "905"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "DC",
           "teacher": "FK",
-          "room": "405"
+          "room": "610"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PME",
-          "teacher": "TMF",
-          "room": "910"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CCS",
+          "teacher": "KAMAL",
+          "room": "411"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "SE",
+          "teacher": "ABIR",
+          "room": "1003"
         }
       ],
-      "Sunday": [],
+      "Sunday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "SDP",
+          "teacher": "KMN/C1",
+          "room": "1005"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CN",
+          "teacher": "YR",
+          "room": "1003"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "PME",
+          "teacher": "TASNIA",
+          "room": "901"
+        }
+      ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CCS",
-          "teacher": "TASMIN",
-          "room": "408"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CNL",
-          "teacher": "KD",
-          "room": "601"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SE",
-          "teacher": "EAS",
-          "room": "404"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "DC",
-          "teacher": "FK",
-          "room": "612"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CN",
-          "teacher": "KD",
-          "room": "611"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
-          "teacher": "EAS",
-          "room": "404"
-        },
-        {
-          "time": "01:30 PM - 02:20 PM",
+          "time": "08:30 AM - 11:30 AM",
           "subject": "SDP",
-          "teacher": "THA",
-          "room": "903"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CN",
-          "teacher": "KD",
-          "room": "409"
+          "teacher": "KMN/C2",
+          "room": "606"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CCS",
-          "teacher": "TASMIN",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "PME",
+          "teacher": "TASNIA",
           "room": "1001"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PME",
-          "teacher": "TMF",
-          "room": "405"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "SEL",
-          "teacher": "EAS",
-          "room": "608"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "6D": {
-      "Saturday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DC",
-          "teacher": "HKR",
-          "room": "409"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "410"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "411"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "405"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "910"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SE",
-          "teacher": "EAS",
-          "room": "405"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "01:00 PM - 02:00 PM",
           "subject": "SDP",
-          "teacher": "RM",
-          "room": "601"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "DC",
-          "teacher": "HKR",
-          "room": "610"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
-          "teacher": "EAS",
-          "room": "410"
+          "teacher": "KMN/C1",
+          "room": "606"
         }
       ],
       "Tuesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CN",
-          "teacher": "NBH",
-          "room": "409"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CN",
-          "teacher": "NBH",
-          "room": "903"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "CNL",
-          "teacher": "KD",
-          "room": "601"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SEL",
-          "teacher": "EAS",
-          "room": "608"
-        },
-        {
-          "time": "03:10 PM - 04:00 PM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "901"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "6E": {
-      "Saturday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "410"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "10:00 AM - 11:30 AM",
           "subject": "DC",
-          "teacher": "HKR",
-          "room": "409"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "411"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "CCS",
-          "teacher": "AYESHA BANU",
-          "room": "903"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "405"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
-          "teacher": "YR",
-          "room": "1002"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "SEL",
-          "teacher": "YR",
-          "room": "905"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CN",
-          "teacher": "MH",
-          "room": "901"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DC",
-          "teacher": "HKR",
+          "teacher": "FK",
           "room": "610"
-        }
-      ],
-      "Tuesday": [
+        },
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "905"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SE",
+          "teacher": "ABIR",
+          "room": "411"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SEL",
+          "teacher": "RA/C1",
+          "room": "606"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "SEL",
+          "teacher": "RA/C2",
+          "room": "606"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "08:30 AM - 11:30 AM",
           "subject": "CNL",
-          "teacher": "MH",
+          "teacher": "YR/C1",
           "room": "601"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CNL",
+          "teacher": "KMN/C2",
+          "room": "606"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "CN",
-          "teacher": "MH",
-          "room": "411"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SE",
           "teacher": "YR",
-          "room": "1002"
+          "room": "404"
         },
         {
-          "time": "02:20 PM - 03:10 PM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "901"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "6F": {
-      "Saturday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CNL",
-          "teacher": "NBH",
-          "room": "601"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "410"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "CCS",
           "teacher": "KAMAL",
-          "room": "510"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "DC",
-          "teacher": "HKR",
-          "room": "409"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "604"
-        },
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "604"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "SE",
-          "teacher": "YR",
-          "room": "1002"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "PME",
-          "teacher": "ZIA",
-          "room": "405"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "SEL",
-          "teacher": "YR",
-          "room": "905"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DC",
-          "teacher": "HKR",
-          "room": "610"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "SE",
-          "teacher": "YR",
-          "room": "1002"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CN",
-          "teacher": "NBH",
-          "room": "510"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CCS",
-          "teacher": "KAMAL",
-          "room": "612"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CN",
-          "teacher": "NBH",
-          "room": "613"
-        },
-        {
-          "time": "01:30 PM - 02:20 PM",
-          "subject": "SDP",
-          "teacher": "RM",
-          "room": "901"
+          "room": "411"
         }
       ],
       "Thursday": [],
@@ -3384,96 +2919,90 @@
     "7A": {
       "Saturday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "08:30 AM - 11:30 AM",
           "subject": "TWP",
           "teacher": "SAIFUL",
           "room": "901"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ML",
-          "teacher": "SHUHENA",
-          "room": "1003"
+          "teacher": "MTH",
+          "room": "411"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "STQAL",
+          "teacher": "THA",
+          "room": "604"
         }
       ],
       "Sunday": [
         {
-          "time": "09:20 AM - 11:00 AM",
-          "subject": "TC",
-          "teacher": "AD",
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
           "room": "901"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "CC",
-          "teacher": "KD",
-          "room": "611"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "STQA",
+          "teacher": "THA",
+          "room": "910"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CCL",
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CLOUDC",
           "teacher": "KD",
-          "room": "601"
+          "room": "406"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "CCL",
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "CLOUDCL",
           "teacher": "KD",
-          "room": "601"
+          "room": "608"
         }
       ],
       "Monday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "CC",
-          "teacher": "KD",
-          "room": "409"
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
+          "room": "902"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "STQA",
-          "teacher": "THA",
-          "room": "611"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SEE",
-          "teacher": "ASIF",
-          "room": "405"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MLL",
+          "teacher": "MTH",
+          "room": "904"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "STQA",
-          "teacher": "THA",
-          "room": "1001"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CLOUDC",
+          "teacher": "KD",
+          "room": "611"
         },
         {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "STQAL",
-          "teacher": "THA",
-          "room": "904"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SEE",
-          "teacher": "ASIF",
-          "room": "409"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ML",
+          "teacher": "MTH",
+          "room": "510"
         }
       ],
       "Wednesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "MLL",
-          "teacher": "YR",
-          "room": "1008"
+          "time": "08:30 AM - 10:30 AM",
+          "subject": "TC",
+          "teacher": "AD",
+          "room": "903"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "ML",
-          "teacher": "SHUHENA",
-          "room": "406"
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "STQA",
+          "teacher": "THA",
+          "room": "1004"
         }
       ],
       "Thursday": [],
@@ -3482,108 +3011,464 @@
     "7B": {
       "Saturday": [
         {
-          "time": "11:00 AM - 01:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "TWP",
           "teacher": "SAIFUL",
           "room": "901"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
+          "room": "901"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "CC",
-          "teacher": "KMN",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "STQAL",
+          "teacher": "THA",
+          "room": "904"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ML",
+          "teacher": "YR",
+          "room": "903"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CLOUDC",
+          "teacher": "KD",
+          "room": "610"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "STQA",
+          "teacher": "THA",
+          "room": "1001"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
+          "room": "902"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "MLL",
+          "teacher": "YR",
+          "room": "1005"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "STQA",
+          "teacher": "THA",
+          "room": "1002"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "KD",
+          "room": "611"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "10:30 AM - 01:00 PM",
+          "subject": "TC",
+          "teacher": "AD",
+          "room": "903"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ML",
+          "teacher": "YR",
+          "room": "902"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "CLOUDCL",
+          "teacher": "KD",
+          "room": "608"
+        }
+      ],
+      "Thursday": [],
+      "Friday": []
+    },
+    "7C": {
+      "Saturday": [
+        {
+          "time": "09:30 AM - 11:30 AM",
+          "subject": "TC",
+          "teacher": "AD",
+          "room": "409"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "STQAL",
+          "teacher": "TMC",
+          "room": "904"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "TWP",
+          "teacher": "SAIFUL",
+          "room": "901"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ML",
+          "teacher": "RM",
+          "room": "903"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
+          "room": "901"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "1002"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "MLL",
+          "teacher": "RM",
+          "room": "601"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SEEP",
+          "teacher": "TASNIM",
+          "room": "902"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "ML",
+          "teacher": "RM",
+          "room": "902"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "STQA",
+          "teacher": "TMC",
           "room": "910"
         },
         {
-          "time": "02:45 PM - 04:00 PM",
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "CLOUDCL",
+          "teacher": "MRI",
+          "room": "904"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "903"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "STQA",
+          "teacher": "TMC",
+          "room": "901"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CC",
+          "teacher": "MAHFUZA",
+          "room": "1002"
+        }
+      ],
+      "Thursday": [],
+      "Friday": []
+    },
+    "7D": {
+      "Saturday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "TWP",
+          "teacher": "FORHAD",
+          "room": "902"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
           "subject": "ML",
-          "teacher": "SHUHENA",
+          "teacher": "ROKON",
+          "room": "903"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "STQA",
+          "teacher": "TMC",
+          "room": "1002"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
+          "room": "903"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "1002"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "ML",
+          "teacher": "ROKON",
+          "room": "611"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "STQA",
+          "teacher": "TMC",
+          "room": "1002"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "1003"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
+          "room": "903"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "MLL",
+          "teacher": "YR",
+          "room": "601"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "08:30 AM - 10:30 AM",
+          "subject": "TC",
+          "teacher": "MRI",
+          "room": "1001"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "STQAL",
+          "teacher": "TMC",
+          "room": "904"
+        }
+      ],
+      "Thursday": [],
+      "Friday": []
+    },
+    "7E": {
+      "Saturday": [
+        {
+          "time": "08:30 AM - 10:00 AM",
+          "subject": "ML",
+          "teacher": "ROKON",
+          "room": "903"
+        },
+        {
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "TWP",
+          "teacher": "FORHAD",
+          "room": "902"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "STQA",
+          "teacher": "ABIR",
           "room": "1003"
         }
       ],
       "Sunday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "08:30 AM - 11:30 AM",
           "subject": "MLL",
           "teacher": "YR",
           "room": "601"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "SEE",
-          "teacher": "TASNIM",
-          "room": "910"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "CLOUDCL",
+          "teacher": "SITHI",
+          "room": "601"
         },
         {
-          "time": "01:30 PM - 03:10 PM",
-          "subject": "TC",
-          "teacher": "AD",
-          "room": "611"
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
+          "room": "903"
         }
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 11:00 AM",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ML",
+          "teacher": "ROKON",
+          "room": "611"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "1003"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
           "subject": "STQAL",
-          "teacher": "TMC",
-          "room": "904"
-        },
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "CCL",
-          "teacher": "KMN",
-          "room": "909"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "CC",
-          "teacher": "KMN",
-          "room": "1001"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "SEE",
-          "teacher": "TASNIM",
-          "room": "404"
+          "teacher": "MAHFUZA",
+          "room": "604"
         }
       ],
       "Tuesday": [
         {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "MLL",
-          "teacher": "YR",
-          "room": "601"
-        },
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "STQAL",
-          "teacher": "TMC",
-          "room": "904"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "STQA",
-          "teacher": "TMC",
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
           "room": "903"
         },
         {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "CCL",
-          "teacher": "KD",
-          "room": "606"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "SUHI",
+          "room": "903"
+        },
+        {
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "STQA",
+          "teacher": "ABIR",
+          "room": "411"
         }
       ],
       "Wednesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "ML",
-          "teacher": "SHUHENA",
-          "room": "406"
+          "time": "10:30 AM - 12:30 PM",
+          "subject": "TC",
+          "teacher": "MRI",
+          "room": "1001"
         },
         {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "STQA",
-          "teacher": "TMC",
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "CCL",
+          "teacher": "SITHI",
+          "room": "606"
+        }
+      ],
+      "Thursday": [],
+      "Friday": []
+    },
+    "7F": {
+      "Saturday": [
+        {
+          "time": "10:00 AM - 11:30 AM",
+          "subject": "ML",
+          "teacher": "ROKON",
           "room": "903"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "STQA",
+          "teacher": "ABIR",
+          "room": "1003"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "TWP",
+          "teacher": "FORHAD",
+          "room": "902"
+        }
+      ],
+      "Sunday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "CLOUDCL",
+          "teacher": "SITHI",
+          "room": "904"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
+          "room": "903"
+        }
+      ],
+      "Monday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "MLL",
+          "teacher": "MTH",
+          "room": "604"
+        },
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "ML",
+          "teacher": "ROKON",
+          "room": "611"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "MAHFUZA",
+          "room": "901"
+        }
+      ],
+      "Tuesday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "SEEP",
+          "teacher": "ASIF",
+          "room": "903"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "CLOUDC",
+          "teacher": "MAHFUZA",
+          "room": "1004"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "STQA",
+          "teacher": "ABIR",
+          "room": "411"
+        }
+      ],
+      "Wednesday": [
+        {
+          "time": "08:30 AM - 11:30 AM",
+          "subject": "STQAL",
+          "teacher": "MAHFUZA",
+          "room": "1005"
+        },
+        {
+          "time": "12:30 PM - 02:30 PM",
+          "subject": "TC",
+          "teacher": "MRI",
+          "room": "1001"
         }
       ],
       "Thursday": [],
@@ -3592,54 +3477,53 @@
     "8A": {
       "Saturday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "1003"
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "FMA",
+          "teacher": "FIROZA",
+          "room": "612"
         },
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "02:30 PM - 04:00 PM",
+          "subject": "BDA",
+          "teacher": "REFAZ",
+          "room": "903"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
           "subject": "DM",
           "teacher": "KAMAL",
-          "room": "510"
+          "room": "411"
         }
       ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        }
-      ],
+      "Sunday": [],
       "Monday": [
         {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "611"
+          "time": "11:30 AM - 02:30 PM",
+          "subject": "BDAL",
+          "teacher": "ALAMGIR",
+          "room": "1008"
         }
       ],
       "Tuesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "BDAL",
-          "teacher": "MTH",
-          "room": "904"
+          "teacher": "FIROZA",
+          "room": "612"
         }
       ],
       "Wednesday": [
         {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "DM",
           "teacher": "KAMAL",
-          "room": "612"
+          "room": "411"
+        },
+        {
+          "time": "04:00 PM - 05:30 PM",
+          "subject": "BDA",
+          "teacher": "REFAZ",
+          "room": "910"
         }
       ],
       "Thursday": [],
@@ -3648,221 +3532,61 @@
     "8B": {
       "Saturday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "DM",
-          "teacher": "KAMAL",
-          "room": "510"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "1003"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "11:30 AM - 01:00 PM",
           "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        },
-        {
-          "time": "01:30 PM - 04:00 PM",
-          "subject": "BDAL",
-          "teacher": "MTH",
-          "room": "905"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "611"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "DM",
-          "teacher": "KAMAL",
+          "teacher": "FIROZA",
           "room": "612"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "8C": {
-      "Saturday": [
-        {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "1003"
         },
         {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "02:30 PM - 04:00 PM",
           "subject": "DM",
-          "teacher": "SHUHENA",
-          "room": "1003"
-        }
-      ],
-      "Sunday": [
+          "teacher": "KAMAL",
+          "room": "411"
+        },
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        }
-      ],
-      "Monday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
+          "time": "04:00 PM - 05:30 PM",
           "subject": "BDA",
-          "teacher": "ROKON",
-          "room": "611"
-        }
-      ],
-      "Tuesday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "FMA",
-          "teacher": "SAGAR",
-          "room": "406"
-        },
-        {
-          "time": "11:00 AM - 01:30 PM",
-          "subject": "BDAL",
-          "teacher": "MTH",
-          "room": "604"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "08:30 AM - 09:45 AM",
-          "subject": "DM",
-          "teacher": "SHUHENA",
-          "room": "406"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "8D": {
-      "Saturday": [
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "FMA",
-          "teacher": "FIROZA",
-          "room": "404"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "HCI",
-          "teacher": "RA",
-          "room": "410"
-        }
-      ],
-      "Sunday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "GDDL",
-          "teacher": "MRI",
-          "room": "904"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "GDD",
-          "teacher": "MRI",
-          "room": "1001"
-        }
-      ],
-      "Monday": [],
-      "Tuesday": [
-        {
-          "time": "01:30 PM - 02:45 PM",
-          "subject": "GDD",
-          "teacher": "MRI",
-          "room": "610"
-        },
-        {
-          "time": "02:45 PM - 04:00 PM",
-          "subject": "FMA",
-          "teacher": "FIROZA",
-          "room": "611"
-        }
-      ],
-      "Wednesday": [
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "HCI",
-          "teacher": "RA",
-          "room": "409"
-        }
-      ],
-      "Thursday": [],
-      "Friday": []
-    },
-    "8E": {
-      "Saturday": [
-        {
-          "time": "08:30 AM - 11:00 AM",
-          "subject": "NSL",
-          "teacher": "FSC",
-          "room": "604"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "FMA",
-          "teacher": "FIROZA",
-          "room": "404"
+          "teacher": "REFAZ",
+          "room": "903"
         }
       ],
       "Sunday": [],
       "Monday": [
         {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "GC",
-          "teacher": "NR",
-          "room": "910"
-        },
-        {
-          "time": "12:15 PM - 01:30 PM",
-          "subject": "NS",
-          "teacher": "FSC",
-          "room": "405"
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "BDAL",
+          "teacher": "ALAMGIR/B1",
+          "room": "1008"
         }
       ],
       "Tuesday": [
         {
-          "time": "09:45 AM - 11:00 AM",
-          "subject": "NS",
-          "teacher": "FSC",
-          "room": "404"
-        },
-        {
-          "time": "11:00 AM - 12:15 PM",
-          "subject": "GC",
-          "teacher": "NR",
-          "room": "404"
-        },
-        {
-          "time": "01:30 PM - 02:45 PM",
+          "time": "01:00 PM - 02:30 PM",
           "subject": "FMA",
           "teacher": "FIROZA",
-          "room": "611"
+          "room": "612"
+        },
+        {
+          "time": "02:30 PM - 05:30 PM",
+          "subject": "BDAL",
+          "teacher": "ALAMGIR/B2",
+          "room": "608"
         }
       ],
-      "Wednesday": [],
+      "Wednesday": [
+        {
+          "time": "11:30 AM - 01:00 PM",
+          "subject": "DM",
+          "teacher": "KAMAL",
+          "room": "411"
+        },
+        {
+          "time": "01:00 PM - 02:30 PM",
+          "subject": "BDA",
+          "teacher": "REFAZ",
+          "room": "910"
+        }
+      ],
       "Thursday": [],
       "Friday": []
     }
