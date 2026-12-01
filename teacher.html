@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Finder | CSE Routine</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-mono-ui { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body class="bg-black text-[#888888] antialiased selection:bg-blue-500/30 min-h-screen">
+
+  <nav class="bg-[#000000] border-b border-neutral-900 sticky top-0 z-50">
+    <div class="max-w-2xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></div>
+        <span class="text-white font-medium tracking-tight text-sm font-mono">Teacher Finder</span>
+      </div>
+      <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded">CSE · Fall 2026</div>
+    </div>
+  </nav>
+
+  <main class="max-w-2xl mx-auto px-6 py-10 space-y-6">
+    <div class="space-y-1">
+      <h1 class="text-white text-lg font-semibold tracking-tight">Find a teacher</h1>
+      <p class="text-sm text-neutral-500">Search a teacher by name or initials to see their classes, rooms and free time for any day.</p>
+    </div>
+
+    <div class="bg-[#050505] border border-neutral-900 rounded-xl p-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label for="sem" class="text-xs font-mono text-neutral-500">Semester</label>
+          <div class="relative">
+            <select id="sem" class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md pl-3 pr-8 py-2.5 text-sm text-white focus:outline-none focus:border-neutral-700 appearance-none cursor-pointer font-mono">
+              <option value="">Select semester</option>
+              <option value="1">Semester 1</option><option value="2">Semester 2</option>
+              <option value="3">Semester 3</option><option value="4">Semester 4</option>
+              <option value="5">Semester 5</option><option value="6">Semester 6</option>
+              <option value="7">Semester 7</option><option value="8">Semester 8</option>
+            </select><div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-neutral-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <label for="tsel" class="text-xs font-mono text-neutral-500">Teacher</label>
+          <div class="relative">
+            <select id="tsel" class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md pl-3 pr-8 py-2.5 text-sm text-white focus:outline-none focus:border-neutral-700 appearance-none cursor-pointer font-mono" disabled>
+              <option value="">Select semester first</option>
+            </select><div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-neutral-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <label for="q" class="text-xs font-mono text-neutral-500">Or search by name</label>
+        <input id="q" type="text" autocomplete="off" placeholder="e.g. KMN, Alamgir, Ayesha"
+          class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md px-3 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-700 font-mono">
+      </div>
+      <div id="suggest" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <div id="days" class="flex flex-wrap gap-2"></div>
+    <div id="out" class="space-y-4"></div>
+  </main>
+
+<script>
+const DATA_URL = "data/routine_data.json";
+const DAYS = ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
+const DAY_START = 8*60+30, DAY_END = 17*60+30;   // free-time window: 08:30 AM - 05:30 PM
+
+// ---------- LOGIC ----------
+function toMin(t){
+  const m = t.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if(!m) return null;
+  let h = +m[1] % 12; if(m[3].toUpperCase()==="PM") h += 12;
+  return h*60 + +m[2];
+}
+function fmt(min){
+  const h = Math.floor(min/60), ap = h<12 ? "AM":"PM";
+  return `${String(h%12||12).padStart(2,"0")}:${String(min%60).padStart(2,"0")} ${ap}`;
+}
+function baseName(t){ return t.split("/")[0].trim().replace(/\s+/g," ").toUpperCase(); }
+function groupTag(t){ const p = t.split("/"); return p.length>1 ? p.slice(1).join("/").trim().toUpperCase() : ""; }
+
+function buildIndex(data){
+  // teacher -> day -> merged classes
+  const idx = {}; SEM = {};
+  for(const [section, days] of Object.entries(data.weekly_routine)){
+    for(const day of DAYS){
+      for(const c of (days[day]||[])){
+        const [a,b] = c.time.split("-").map(s=>toMin(s));
+        if(a==null || b==null) continue;
+        const name = baseName(c.teacher);
+        if(!name) continue;
+        const list = ((idx[name] ??= {})[day] ??= []);
+        const sem = section.match(/\d+/)[0];
+        ((SEM[sem] ??= {})[name] ??= new Set()).add(c.subject);
+        const tag = groupTag(c.teacher);
+        let hit = list.find(x=>x.start===a && x.end===b && x.subject===c.subject && x.room===c.room);
+        if(!hit){ hit = {start:a,end:b,subject:c.subject,room:c.room,sections:[],tags:[]}; list.push(hit); }
+        if(!hit.sections.includes(section)) hit.sections.push(section);
+        if(tag && !hit.tags.includes(tag)) hit.tags.push(tag);
+      }
+    }
+  }
+  for(const t of Object.values(idx)) for(const d of Object.keys(t)) t[d].sort((x,y)=>x.start-y.start);
+  return idx;
+}
+
+function freeSlots(classes){
+  const out = []; let cur = DAY_START;
+  for(const c of classes){
+    if(c.start > cur) out.push([cur, Math.min(c.start, DAY_END)]);
+    cur = Math.max(cur, c.end);
+  }
+  if(cur < DAY_END) out.push([cur, DAY_END]);
+  return out.filter(([a,b])=>b>a);
+}
+// ---------- END LOGIC ----------
+
+let SEM = {}, INDEX = {}, NAMES = [], selected = null, selDay = null;
+const $ = id => document.getElementById(id);
+const chip = (label, active, attrs) =>
+  `<button ${attrs} class="px-3 py-1.5 rounded-md text-xs font-mono border ${active
+    ? "bg-white text-black border-white" : "bg-[#0a0a0a] text-neutral-400 border-neutral-800 hover:border-neutral-600"}">${label}</button>`;
+
+function todayName(){ return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]; }
+
+function renderSuggest(){
+  const q = $("q").value.trim().toUpperCase();
+  const matches = q ? NAMES.filter(n=>n.includes(q)) : [];
+  $("suggest").innerHTML = (matches.length && !(matches.length===1 && matches[0]===selected))
+    ? matches.slice(0,24).map(n=>chip(n, n===selected, `data-t="${n}"`)).join("")
+    : (q ? '<span class="text-xs font-mono text-neutral-600">No teacher found</span>' : "");
+  if(matches.length===1 && !selected) pick(matches[0]);
+}
+
+function fillTeachers(){
+  const sem = $("sem").value, ts = $("tsel");
+  if(!sem){ ts.innerHTML = '<option value="">Select semester first</option>'; ts.disabled = true; return; }
+  const m = SEM[sem] || {};
+  const names = Object.keys(m).sort();
+  ts.innerHTML = `<option value="">${names.length} teachers in semester ${sem}</option>` +
+    names.map(n=>`<option value="${n}">${n} · ${[...m[n]].sort().join(", ")}</option>`).join("");
+  ts.disabled = false;
+}
+
+function pick(name){
+  selected = name;
+  if(!selDay) selDay = todayName();
+  $("suggest").innerHTML = "";
+  render();
+}
+
+function render(){
+  if(!selected){ $("days").innerHTML = ""; $("out").innerHTML = ""; return; }
+  const t = INDEX[selected] || {};
+  $("days").innerHTML = DAYS.map(d=>{
+    const n = (t[d]||[]).length;
+    return chip(`${d.slice(0,3)}${n?` · ${n}`:""}`, d===selDay, `data-d="${d}"`);
+  }).join("");
+
+  const classes = t[selDay] || [];
+  let html = `<div class="flex items-baseline justify-between">
+      <div class="text-white font-semibold font-mono">${selected}</div>
+      <div class="text-xs font-mono text-neutral-500">${selDay}</div></div>`;
+
+  if(!classes.length){
+    html += `<div class="bg-[#050505] border border-neutral-900 rounded-xl p-5 text-sm text-emerald-400 font-mono">No classes on ${selDay}. Free all day.</div>`;
+  } else {
+    html += classes.map(c=>`
+      <div class="bg-[#050505] border border-neutral-900 rounded-xl p-4 space-y-1.5">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-white text-sm font-mono">${fmt(c.start)} – ${fmt(c.end)}</span>
+          <span class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-300 px-2 py-0.5 rounded">Room ${c.room}</span>
+        </div>
+        <div class="text-sm text-neutral-300">${c.subject}${c.tags.length?` <span class="text-neutral-600 font-mono text-xs">(${c.tags.join(", ")})</span>`:""}</div>
+        <div class="text-xs font-mono text-neutral-500">Section ${c.sections.join(", ")}</div>
+      </div>`).join("");
+    const free = freeSlots(classes);
+    html += `<div class="bg-[#050505] border border-emerald-500/20 rounded-xl p-4 space-y-2">
+        <div class="text-xs font-mono text-emerald-400">Free time (08:30 AM – 05:30 PM)</div>
+        ${free.length ? free.map(([a,b])=>`<div class="text-sm font-mono text-neutral-300">${fmt(a)} – ${fmt(b)}
+          <span class="text-neutral-600 text-xs">(${Math.floor((b-a)/60)?Math.floor((b-a)/60)+"h ":""}${(b-a)%60?(b-a)%60+"m":""})</span></div>`).join("")
+          : '<div class="text-sm font-mono text-neutral-500">No free gaps.</div>'}
+      </div>`;
+  }
+  $("out").innerHTML = html;
+}
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.t){ $("q").value = b.dataset.t; pick(b.dataset.t); }
+  if(b.dataset.d){ selDay = b.dataset.d; render(); }
+});
+$("sem").addEventListener("change", ()=>{ fillTeachers(); selected = null; $("q").value = ""; render(); });
+$("tsel").addEventListener("change", ()=>{ if($("tsel").value){ $("q").value = ""; pick($("tsel").value); } });
+$("q").addEventListener("input", ()=>{ $("tsel").value = ""; selected = null; render(); renderSuggest(); });
+
+(async function init(){
+  try{
+    const res = await fetch(DATA_URL, {cache:"no-store"});
+    const data = await res.json();
+    INDEX = buildIndex(data);
+    NAMES = Object.keys(INDEX).sort();
+    $("q").placeholder = `e.g. ${NAMES[0]||"KMN"} (${NAMES.length} teachers)`;
+  }catch(err){
+    $("out").innerHTML = '<div class="text-sm font-mono text-red-400">Could not load data/routine_data.json</div>';
+  }
+})();
+</script>
+</body>
+</html>
