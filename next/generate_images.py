@@ -42,6 +42,11 @@ def parse_time_to_minutes(time_str):
 def generate_routine_images():
     # 1. Ensure the output folder exists
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    # Remove stale images from previous runs
+    for f in os.listdir(OUTPUT_DIR):
+        if f.startswith("Section_") and f.endswith("_Routine.png"):
+            os.remove(os.path.join(OUTPUT_DIR, f))
     
     # 2. Load the custom JSON data configuration
     if not os.path.exists(JSON_PATH):
