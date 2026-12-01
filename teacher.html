@@ -64,6 +64,7 @@
     <div id="out" class="space-y-4"></div>
   </main>
 
+<script src="course-names.js"></script>
 <script>
 const DATA_URL = "data/routine_data.json";
 const DAYS = ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
@@ -175,7 +176,7 @@ function render(){
           <span class="text-white text-sm font-mono">${fmt(c.start)} – ${fmt(c.end)}</span>
           <span class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-300 px-2 py-0.5 rounded">Room ${c.room}</span>
         </div>
-        <div class="text-sm text-neutral-300">${c.subject}${c.tags.length?` <span class="text-neutral-600 font-mono text-xs">(${c.tags.join(", ")})</span>`:""}</div>
+        <div class="text-sm text-neutral-300">${c.subject}${courseName(c.subject)?` <span class="text-neutral-500">· ${courseName(c.subject)}</span>`:""}${c.tags.length?` <span class="text-neutral-600 font-mono text-xs">(${c.tags.join(", ")})</span>`:""}</div>
         <div class="text-xs font-mono text-neutral-500">Section ${c.sections.join(", ")}</div>
       </div>`).join("");
     const free = freeSlots(classes);
