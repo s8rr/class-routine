@@ -97,6 +97,7 @@
     </div>
   </footer>
 
+<script src="course-names.js"></script>
 <script>
 const DATA_URL = "data/routine_data.json";
 const VALID_ROOM_PATTERN = /^\d{3,4}$/; // real rooms are 3-4 digit numbers; filters out data typos like "03"
@@ -262,7 +263,7 @@ function runCheck() {
           row.className = "flex justify-between border-b border-neutral-900 pb-2";
           row.innerHTML = `
             <span class="text-white">Room ${room}</span>
-            <span class="text-neutral-500">${e.section} · ${e.subject} · ${e.teacher} · ${e.time}</span>
+            <span class="text-neutral-500">${e.section} · ${e.subject}${courseName(e.subject) ? " (" + courseName(e.subject) + ")" : ""} · ${e.teacher} · ${e.time}</span>
           `;
           busyList.appendChild(row);
         });
