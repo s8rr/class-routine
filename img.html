@@ -104,7 +104,9 @@
     </div>
 
     <script>
-        const routineData = {
+        // Sections come from data/img_data.json (same file the images are generated from)
+        const ORD = ["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
+        const FALLBACK = {
             "1st Semester": ["1A", "1B", "1C", "1D", "1E", "1F"],
             "2nd Semester": ["2A", "2B", "2C", "2D", "2E", "2F"],
             "3rd Semester": ["3A", "3B", "3C", "3D", "3E", "3F"],
@@ -114,6 +116,26 @@
             "7th Semester": ["7A", "7B"],
             "8th Semester": ["8A", "8B", "8C", "8D", "8E"]
         };
+        function startPage(routineData) {
+            window.__ROUTINE__ = routineData;
+            const s = document.createElement('script');
+            s.textContent = document.getElementById('page-src').textContent;
+            document.body.appendChild(s);
+        }
+        fetch('data/img_data.json', { cache: 'no-store' })
+            .then(r => r.json())
+            .then(d => {
+                const out = {};
+                for (const sem of d.semesters) {
+                    const secs = (d.sections_by_semester[sem] || []).slice().sort();
+                    if (secs.length) out[`${ORD[sem - 1] || sem + "th"} Semester`] = secs;
+                }
+                startPage(Object.keys(out).length ? out : FALLBACK);
+            })
+            .catch(() => startPage(FALLBACK));
+    </script>
+    <script type="text/plain" id="page-src">
+        const routineData = window.__ROUTINE__;
 
         const imageDirectory = "routine_images/";
         const mainContentElement = document.getElementById('main-content');
@@ -261,5 +283,6 @@
             if (e.target === modal) closeModal();
         });
     </script>
+<script src="term.js"></script>
 </body>
 </html>
