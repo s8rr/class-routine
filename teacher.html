@@ -19,7 +19,7 @@
         <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></div>
         <span class="text-white font-medium tracking-tight text-sm font-mono">Teacher Finder</span>
       </div>
-      <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded">CSE · Fall 2026</div>
+      <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded">CSE · <span data-term>Fall 2026</span></div>
     </div>
   </nav>
 
@@ -68,7 +68,7 @@
 <script>
 const DATA_URL = "data/routine_data.json";
 const DAYS = ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
-const DAY_START = 8*60+30, DAY_END = 17*60+30;   // free-time window: 08:30 AM - 05:30 PM
+let DAY_START = 8*60+30, DAY_END = 17*60+30;   // free-time window, auto-set from the routine data
 
 // ---------- LOGIC ----------
 function toMin(t){
@@ -181,7 +181,7 @@ function render(){
       </div>`).join("");
     const free = freeSlots(classes);
     html += `<div class="bg-[#050505] border border-emerald-500/20 rounded-xl p-4 space-y-2">
-        <div class="text-xs font-mono text-emerald-400">Free time (08:30 AM – 05:30 PM)</div>
+        <div class="text-xs font-mono text-emerald-400">Free time (${fmt(DAY_START)} – ${fmt(DAY_END)})</div>
         ${free.length ? free.map(([a,b])=>`<div class="text-sm font-mono text-neutral-300">${fmt(a)} – ${fmt(b)}
           <span class="text-neutral-600 text-xs">(${Math.floor((b-a)/60)?Math.floor((b-a)/60)+"h ":""}${(b-a)%60?(b-a)%60+"m":""})</span></div>`).join("")
           : '<div class="text-sm font-mono text-neutral-500">No free gaps.</div>'}
@@ -204,6 +204,8 @@ $("q").addEventListener("input", ()=>{ $("tsel").value = ""; selected = null; re
     const res = await fetch(DATA_URL, {cache:"no-store"});
     const data = await res.json();
     INDEX = buildIndex(data);
+    const all = Object.values(INDEX).flatMap(d => Object.values(d).flat());
+    if(all.length){ DAY_START = Math.min(...all.map(c=>c.start)); DAY_END = Math.max(...all.map(c=>c.end)); }
     NAMES = Object.keys(INDEX).sort();
     $("q").placeholder = `e.g. ${NAMES[0]||"KMN"} (${NAMES.length} teachers)`;
   }catch(err){
@@ -211,5 +213,6 @@ $("q").addEventListener("input", ()=>{ $("tsel").value = ""; selected = null; re
   }
 })();
 </script>
+<script src="term.js"></script>
 </body>
 </html>
