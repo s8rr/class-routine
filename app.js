@@ -238,6 +238,7 @@ function renderTimetableStream() {
                 <div class="space-y-0.5">
                     <span class="text-xs font-mono text-neutral-500 uppercase">${lectureItem.time}</span>
                     <h3 class="text-base font-bold text-white tracking-tight">${lectureItem.subject}</h3>
+                    ${typeof courseName === 'function' && courseName(lectureItem.subject) ? `<p class="text-xs text-neutral-500">${courseName(lectureItem.subject)}</p>` : ''}
                 </div>
             </div>
             <div class="flex items-center gap-2 text-xs font-mono">

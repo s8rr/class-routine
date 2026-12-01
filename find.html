@@ -34,7 +34,7 @@
         <span class="text-white font-medium tracking-tight text-sm font-mono">Teacher Finder</span>
       </div>
       <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded">
-        CSE · Fall 2026
+        CSE · <span data-term>Fall 2026</span>
       </div>
     </div>
   </nav>
@@ -114,6 +114,7 @@
     </div>
   </footer>
 
+<script src="course-names.js"></script>
 <script>
 const DATA_URL = "data/routine_data.json";
 const OFFICE_LABEL = "Teachers Room (Office)";
@@ -291,7 +292,7 @@ function getStatus(teacher, day, q) {
 /* ---------- rendering ---------- */
 
 function slotMeta(slot) {
-  return [slot.subject, [...slot.sections].join(", ")].filter(Boolean).join(" · ");
+  return [slot.subject + (courseName(slot.subject) ? " (" + courseName(slot.subject) + ")" : ""), [...slot.sections].join(", ")].filter(Boolean).join(" · ");
 }
 
 function cardHTML(teacher, status, day, q) {
@@ -432,5 +433,6 @@ teacherList.addEventListener("toggle", e => {
 setToNow();
 loadData();
 </script>
+<script src="term.js"></script>
 </body>
 </html>
