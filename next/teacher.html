@@ -158,7 +158,7 @@ function render(){
   const t = INDEX[selected] || {};
   $("days").innerHTML = DAYS.map(d=>{
     const n = (t[d]||[]).length;
-    return chip(`${d.slice(0,3)}${n?` · ${n}`:""}`, d===selDay, `data-d="${d}"`);
+    return chip(`${d}${n?` · ${n}`:""}`, d===selDay, `data-d="${d}"`);
   }).join("");
 
   const classes = t[selDay] || [];
