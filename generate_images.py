@@ -138,7 +138,7 @@ def generate_routine_images():
         ax.set_yticklabels(DAYS, fontsize=11.5, fontweight='bold', color='#495057')
 
         # Title adjustments
-        plt.title(f"Class Routine - Section {section} (Fall 2026 )", fontsize=16, fontweight='bold', color='#212529', pad=25)
+        plt.title(f"Class Routine - Section {section} (Fall 2026)", fontsize=16, fontweight='bold', color='#212529', pad=25)
         
         # Clear unnecessary layout borders
         ax.spines['top'].set_visible(False)
