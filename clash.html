@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clash Finder | CSE Routine | Fall 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{font-family:'Inter',sans-serif}</style>
+</head>
+<body class="bg-black text-[#888888] antialiased min-h-screen">
+
+<nav class="bg-black border-b border-neutral-900 sticky top-0 z-50">
+  <div class="max-w-2xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></div>
+      <span class="text-white font-medium tracking-tight text-sm font-mono">Clash Finder</span>
+    </div>
+    <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded">CSE · <span data-term>Fall 2026</span></div>
+  </div>
+</nav>
+
+<main class="max-w-2xl mx-auto px-6 py-10 space-y-6">
+  <div class="space-y-1">
+    <h1 class="text-white text-lg font-semibold tracking-tight">Find sections with no clash</h1>
+    <p class="text-sm text-neutral-500">Pick the courses you want to take (from any semester). It shows which sections you can choose without any class time overlapping.</p>
+  </div>
+
+  <div class="bg-[#050505] border border-neutral-900 rounded-xl p-5 space-y-4">
+    <div class="space-y-1.5">
+      <label for="mine" class="text-xs font-mono text-neutral-500">Your regular section (optional)</label>
+      <select id="mine" class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md px-3 py-2.5 text-sm text-white focus:outline-none font-mono"></select>
+      <p class="text-xs text-neutral-600">If you have a regular section, its classes are counted too, so you only see sections that fit around it.</p>
+    </div>
+    <div id="rows" class="space-y-3"></div>
+    <button id="add" class="px-3 py-1.5 rounded-md text-xs font-mono border bg-[#0a0a0a] text-neutral-300 border-neutral-800 hover:border-neutral-600">+ Add course</button>
+  </div>
+
+  <div id="out" class="space-y-4"></div>
+</main>
+
+<script src="course-names.js"></script>
+<script>
+const DATA_URL = "data/routine_data.json";
+const DAYS = ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"];
+const MAX_ROWS = 6, MAX_COMBOS = 50000;
+let CLASSES = {};   // section -> [{day,start,end,subject,room}]
+let SEMS = {};      // semester -> {subject -> [sections]}
+let SECTIONS = [];
+let rows = [{sem:"", course:""}];
+
+// ---------- LOGIC ----------
+function toMin(t){
+  const m = t.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i); if(!m) return null;
+  let h = +m[1]%12; if(m[3].toUpperCase()==="PM") h+=12; return h*60+ +m[2];
+}
+function fmt(min){ const h=Math.floor(min/60); return `${String(h%12||12).padStart(2,"0")}:${String(min%60).padStart(2,"0")} ${h<12?"AM":"PM"}`; }
+function build(data){
+  CLASSES = {}; SEMS = {};
+  for(const [sec, days] of Object.entries(data.weekly_routine)){
+    const sem = sec.match(/\d+/)[0];
+    CLASSES[sec] = [];
+    for(const day of DAYS) for(const c of (days[day]||[])){
+      const [a,b] = c.time.split("-").map(toMin); if(a==null||b==null) continue;
+      CLASSES[sec].push({day,start:a,end:b,subject:c.subject,room:c.room});
+      const arr = ((SEMS[sem] ??= {})[c.subject.toUpperCase()] ??= []);
+      if(!arr.includes(sec)) arr.push(sec);
+    }
+  }
+  SECTIONS = Object.keys(CLASSES).sort();
+}
+function clashes(listA, listB){
+  const out = [];
+  for(const a of listA) for(const b of listB)
+    if(a.day===b.day && a.start<b.end && b.start<a.end) out.push([a,b]);
+  return out;
+}
+const classesOf = (sec, subj) => (CLASSES[sec]||[]).filter(c=>c.subject.toUpperCase()===subj.toUpperCase());
+function combos(chosen, base){
+  // chosen: [{sem,course,sections:[...]}] -> all section picks with clash counts
+  const res = []; let count = 0;
+  (function go(i, picked, acc, n){
+    if(count>=MAX_COMBOS) return;
+    if(i===chosen.length){ res.push({picked:picked.slice(), n}); count++; return; }
+    for(const sec of chosen[i].sections){
+      const mine = classesOf(sec, chosen[i].course);
+      go(i+1, [...picked, sec], [...acc, ...mine], n + clashes(mine, acc).length);
+    }
+  })(0, [], base, 0);
+  return res.sort((x,y)=>x.n-y.n);
+}
+// ---------- END LOGIC ----------
+
+const $ = id => document.getElementById(id);
+const name = c => courseName(c) ? `${c} · ${courseName(c)}` : c;
+const sel = "w-full bg-[#0a0a0a] border border-neutral-800 rounded-md px-3 py-2.5 text-sm text-white focus:outline-none font-mono";
+
+function renderRows(){
+  const sems = Object.keys(SEMS).sort((a,b)=>a-b);
+  $("rows").innerHTML = rows.map((r,i)=>{
+    const courses = r.sem ? Object.keys(SEMS[r.sem]||{}).sort() : [];
+    return `<div class="grid grid-cols-[1fr_2fr_auto] gap-2 items-end">
+      <div><label class="text-xs font-mono text-neutral-500">Semester</label>
+        <select data-i="${i}" data-k="sem" class="${sel}"><option value="">Select</option>
+        ${sems.map(s=>`<option value="${s}" ${s===r.sem?"selected":""}>Semester ${s}</option>`).join("")}</select></div>
+      <div><label class="text-xs font-mono text-neutral-500">Course</label>
+        <select data-i="${i}" data-k="course" class="${sel}" ${r.sem?"":"disabled"}><option value="">${r.sem?"Select course":"Pick semester"}</option>
+        ${courses.map(c=>`<option value="${c}" ${c===r.course?"selected":""}>${name(c)}</option>`).join("")}</select></div>
+      <button data-rm="${i}" class="h-[42px] px-3 rounded-md text-xs font-mono border bg-[#0a0a0a] text-neutral-500 border-neutral-800 hover:text-white ${rows.length>1?"":"invisible"}">✕</button>
+    </div>`;
+  }).join("");
+  $("add").style.display = rows.length>=MAX_ROWS ? "none" : "";
+}
+
+const chipTimes = list => list.map(c=>`${c.day.slice(0,3)} ${fmt(c.start)}–${fmt(c.end)}`).join(", ");
+
+function renderResult(){
+  const chosen = rows.filter(r=>r.sem && r.course).map(r=>({...r, sections: SEMS[r.sem][r.course].slice().sort()}));
+  if(!chosen.length){ $("out").innerHTML = ""; return; }
+  const mine = $("mine").value, base = mine ? CLASSES[mine] : [];
+  let html = "";
+
+  // each course's sections
+  html += chosen.map(c=>`<div class="bg-[#050505] border border-neutral-900 rounded-xl p-4 space-y-2">
+    <div class="text-white text-sm font-mono">${name(c.course)} <span class="text-neutral-600">· Sem ${c.sem}</span></div>
+    ${c.sections.map(s=>{
+      const cl = classesOf(s,c.course), k = base.length ? clashes(cl, base).length : 0;
+      return `<div class="text-xs font-mono flex justify-between gap-3"><span class="text-neutral-300">${s}</span>
+        <span class="text-neutral-500 text-right">${chipTimes(cl)}${base.length?` <span class="${k?"text-red-400":"text-emerald-400"}">· ${k?"clashes with "+mine:"fits "+mine}</span>`:""}</span></div>`;}).join("")}
+  </div>`).join("");
+
+  // combinations
+  if(chosen.length>1 || base.length){
+    const all = combos(chosen, base);
+    const ok = all.filter(c=>c.n===0);
+    const show = (ok.length ? ok : all.slice(0,3)).slice(0,30);
+    html += `<div class="text-xs font-mono ${ok.length?"text-emerald-400":"text-red-400"}">${
+      ok.length ? `${ok.length} clash-free combination${ok.length>1?"s":""}${ok.length>30?" (showing 30)":""}`
+                : "No clash-free combination. Closest options:"}</div>`;
+    html += show.map(c=>{
+      const detail = c.n ? (()=>{ // list the clashes
+        const parts=[], acc=[...base];
+        c.picked.forEach((s,i)=>{ const mc=classesOf(s,chosen[i].course);
+          clashes(mc,acc).forEach(([a,b])=>parts.push(`${chosen[i].course} (${s}) vs ${b.subject}: ${a.day.slice(0,3)} ${fmt(Math.max(a.start,b.start))}–${fmt(Math.min(a.end,b.end))}`));
+          acc.push(...mc); });
+        return `<div class="text-xs font-mono text-red-400 mt-1">${parts.join("<br>")}</div>`; })() : "";
+      return `<div class="bg-[#050505] border ${c.n?"border-red-500/20":"border-emerald-500/20"} rounded-xl p-4">
+        <div class="flex flex-wrap gap-2">${c.picked.map((s,i)=>`<span class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-300 px-2 py-1 rounded">${chosen[i].course} → ${s}</span>`).join("")}</div>${detail}</div>`;}).join("");
+  }
+  $("out").innerHTML = html;
+}
+
+function refresh(){ renderRows(); renderResult(); }
+
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.id==="mine") return renderResult();
+  if(t.dataset.k){ const r = rows[+t.dataset.i]; r[t.dataset.k] = t.value; if(t.dataset.k==="sem") r.course = ""; refresh(); }
+});
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="add" && rows.length<MAX_ROWS){ rows.push({sem:"",course:""}); refresh(); }
+  if(b.dataset.rm!==undefined && rows.length>1){ rows.splice(+b.dataset.rm,1); refresh(); }
+});
+
+(async function init(){
+  try{
+    build(await (await fetch(DATA_URL,{cache:"no-store"})).json());
+    $("mine").innerHTML = '<option value="">None</option>' + SECTIONS.map(s=>`<option value="${s}">${s}</option>`).join("");
+    refresh();
+  }catch(err){ $("out").innerHTML = '<div class="text-sm font-mono text-red-400">Could not load data/routine_data.json</div>'; }
+})();
+</script>
+<script src="term.js"></script>
+</body>
+</html>
