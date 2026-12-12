@@ -1,0 +1,5 @@
+# The analytics Worker now lives in the private routine-tracker repository.
+/worker/
+
+# Local tooling
+node_modules/

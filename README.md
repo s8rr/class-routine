@@ -39,3 +39,25 @@ old routine:
 ```
 
 The archive page is `archive/gallery.html`.
+
+## Visitor analytics (optional)
+
+Visit tracking is powered by a Cloudflare Worker and a tiny browser beacon. It
+is **disabled by default**: `tracker.js` does nothing until `ENDPOINT` is set.
+
+- `tracker.js` — sends one anonymous beacon per page load (path, referrer,
+  screen size, language, timezone).
+- The Worker, database schema, and deployment script live in a **separate
+  private repository**, not here.
+- `/next`, `/fallback`, localhost, and automated browsers are skipped.
+- Opt-out links are secret: only people the owner shares a link with can opt out.
+
+Once the Worker is deployed, set the endpoint in `tracker.js`:
+
+```js
+var ENDPOINT = "https://track.sabbir.cc/track";
+```
+
+`routine.sabbir.cc` is currently a DNS-only CNAME to GitHub Pages, so the
+Worker runs on its own hostname (`*.workers.dev` or a proxied custom domain
+such as `track.sabbir.cc`). The main site does not need to be proxied.
