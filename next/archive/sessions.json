@@ -1,0 +1,10 @@
+{
+  "_help": "One entry per archived session folder under archive/. Add a folder, copy its JSON files, then add it here.",
+  "sessions": [
+    {
+      "id": "spring-2026",
+      "label": "Spring 2026",
+      "folder": "spring-2026"
+    }
+  ]
+}
