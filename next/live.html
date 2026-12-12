@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Classes | CSE Routine</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="See which CSE classes are running right now and travel through the day with a horizontal timeline.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: 'Inter', sans-serif; background: #000; }
+
+  .timeline-drag { cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .tl-bar {
+    transition: filter .15s ease, outline-color .15s ease, transform .15s ease;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+  .tl-bar:hover { filter: brightness(1.25); }
+  .tl-bar.is-active { outline-color: rgba(255, 255, 255, .7); }
+  .tl-bar.is-active .tl-live-dot { display: inline-block; }
+  .tl-live-dot { display: none; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.9); }
+  .tl-playhead { transition: left .08s linear; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(to right, #3b82f6 var(--fill, 0%), #171717 var(--fill, 0%));
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,.18);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,.18);
+  }
+</style>
+</head>
+<body class="bg-black text-[#888888] antialiased selection:bg-blue-500/30 min-h-screen flex flex-col">
+
+  <nav class="bg-[#000000] border-b border-neutral-900 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 min-w-0">
+        <div class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50 shrink-0"></div>
+        <span class="text-white font-medium tracking-tight text-sm font-mono truncate">C.S.E. Class Routine</span>
+      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline text-xs font-mono text-neutral-500">Live Classes</span>
+        <div class="text-xs font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded whitespace-nowrap">
+          <span data-term>Fall 2026</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6 w-full flex-1">
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-white text-xl font-bold tracking-tight">Live Classes</h1>
+        <p class="text-sm text-neutral-500 mt-1">See what is running now, then drag the timeline to move through the day.</p>
+      </div>
+      <div class="text-xs font-mono text-neutral-500 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="clock">--:--:--</span>
+        <span class="text-neutral-700">local time</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <section class="bg-[#050505] border border-neutral-900 rounded-xl p-4 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-mono text-neutral-500" for="date-input">Date</label>
+          <div class="flex gap-1.5">
+            <button id="prev-day" type="button" aria-label="Previous day" class="shrink-0 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white p-2 rounded transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <input id="date-input" type="date" class="min-w-0 flex-1 bg-[#0a0a0a] border border-neutral-800 rounded-md px-2.5 py-2 text-xs text-white focus:outline-none focus:border-neutral-700 font-mono [color-scheme:dark]">
+            <button id="next-day" type="button" aria-label="Next day" class="shrink-0 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white p-2 rounded transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-mono text-neutral-500" for="semester-select">Semester</label>
+          <div class="relative">
+            <select id="semester-select" class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md pl-2.5 pr-8 py-2 text-xs text-white focus:outline-none focus:border-neutral-700 appearance-none cursor-pointer font-mono [color-scheme:dark]">
+              <option value="">All semesters</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-neutral-500">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-mono text-neutral-500" for="section-select">Section</label>
+          <div class="relative">
+            <select id="section-select" class="w-full bg-[#0a0a0a] border border-neutral-800 rounded-md pl-2.5 pr-8 py-2 text-xs text-white focus:outline-none focus:border-neutral-700 appearance-none cursor-pointer font-mono [color-scheme:dark]">
+              <option value="">All sections</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-neutral-500">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-mono text-neutral-500">Time travel</span>
+          <div class="flex gap-1.5">
+            <button id="today-btn" type="button" class="flex-1 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white text-[11px] font-mono px-2 py-2 rounded transition-colors">Today</button>
+            <button id="jump-now" type="button" class="flex-1 bg-blue-600 border border-blue-600 hover:bg-blue-500 text-white text-[11px] font-mono px-2 py-2 rounded transition-colors">Now</button>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="back-15" type="button" class="flex-1 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white text-[11px] font-mono px-2 py-1.5 rounded transition-colors">-15m</button>
+            <button id="fwd-15" type="button" class="flex-1 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white text-[11px] font-mono px-2 py-1.5 rounded transition-colors">+15m</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="holiday-banner" class="hidden text-xs font-mono text-amber-400 bg-amber-500/5 border border-amber-500/20 rounded-lg px-3 py-2.5"></div>
+    </section>
+
+    <!-- Running / selected time -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-white text-base font-semibold tracking-tight">Classes at this time</h2>
+          <p id="selected-time-label" class="text-xs font-mono text-neutral-500 mt-0.5">Loading routine data…</p>
+        </div>
+        <span id="running-count" class="text-[11px] font-mono bg-[#111] border border-neutral-800 text-neutral-400 px-2.5 py-1 rounded"></span>
+      </div>
+      <div id="running-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="bg-[#050505] border border-neutral-900 rounded-xl p-4 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-white text-base font-semibold tracking-tight">Day timeline</h2>
+          <p class="text-xs text-neutral-500">Drag the slider, click a class, or drag across the timeline to go forward and back in time.</p>
+        </div>
+        <div id="legend" class="flex flex-wrap gap-2 text-[10px] font-mono text-neutral-500"></div>
+      </div>
+
+      <div class="border border-neutral-900 rounded-lg overflow-hidden bg-[#030303]">
+        <div id="timeline-scroll" class="overflow-x-auto overflow-y-hidden">
+          <div id="timeline-inner" class="relative min-w-full" style="height: 120px;">
+            <div id="timeline-ticks" class="absolute inset-x-0 top-0 h-7 border-b border-neutral-900"></div>
+            <div id="timeline-lanes" class="absolute inset-x-0 top-7 bottom-0 timeline-drag"></div>
+            <div id="timeline-playhead" class="tl-playhead absolute top-0 bottom-0 z-20 pointer-events-none" style="left: 0;">
+              <div class="absolute inset-y-0 left-0 w-px bg-white/70"></div>
+              <div class="absolute top-0 -translate-x-1/2 bg-white text-black text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-b whitespace-nowrap shadow" id="playhead-label">--:--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500">
+          <span id="range-start">08:00 AM</span>
+          <span id="scrub-label" class="text-neutral-300">--:--</span>
+          <span id="range-end">06:00 PM</span>
+        </div>
+        <input id="time-slider" type="range" min="480" max="1080" step="5" value="600" aria-label="Scrub through the day's timeline">
+      </div>
+
+      <p id="timeline-status" class="text-[11px] font-mono text-neutral-600">Loading…</p>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="course-names.js"></script>
+  <script src="live.js"></script>
+  <script src="footer.js"></script>
+  <script src="term.js"></script>
+</body>
+</html>

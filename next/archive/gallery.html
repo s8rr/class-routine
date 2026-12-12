@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSE Class Routine | Image Gallery</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -53,17 +57,7 @@
 
     </main>
 
-    <footer class="border-t border-neutral-900 bg-[#000000] mt-24">
-        <div class="max-w-3xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-            <div class="space-y-1 text-center sm:text-left">
-                <span class="text-white font-medium font-mono">Made by </span> <a href="https://sabbir.cc">sabbir</a>
-               <p class="text-[11px] text-neutral-600">Code <a href="https://github.com/s8rr/class-routine">repository </a></p>
-            </div>
-            <div class="text-neutral-500 font-mono">
-                System status: <span id="gallery-status" class="text-amber-500">Syncing</span>
-            </div>
-        </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm items-center justify-center p-6" role="dialog" aria-modal="true" aria-label="Image preview">
         <button id="lightbox-close" type="button" aria-label="Close" class="absolute top-4 right-4 bg-[#111] border border-neutral-800 hover:bg-neutral-900 text-neutral-400 hover:text-white p-2 rounded transition-colors focus:outline-none focus-visible:border-blue-500/60">
@@ -81,6 +75,7 @@
         </figure>
     </div>
 
+    <script src="../footer.js"></script>
     <script src="gallery.js"></script>
 </body>
 </html>
