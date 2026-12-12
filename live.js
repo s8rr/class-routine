@@ -32,7 +32,11 @@
   let timelineScale = MIN_PX_PER_MINUTE;
   let laneCount = 0;
   let renderedBars = [];
-  let dragging = false;
+  let dragPointerId = null;
+  let dragStartX = 0;
+  let dragStartScrollLeft = 0;
+  let dragMoved = false;
+  let suppressClickUntil = 0;
   let lastClockMinute = -1;
 
   const $ = (id) => document.getElementById(id);
@@ -320,6 +324,7 @@
         bar.appendChild(secondary);
         bar.addEventListener('click', (event) => {
           event.stopPropagation();
+          if (performance.now() < suppressClickUntil) return;
           setTime(item.start + 1);
         });
 
@@ -594,6 +599,7 @@
       render();
     });
 
+    const timeline = $('timeline-inner');
     const lanes = $('timeline-lanes');
     const scroll = $('timeline-scroll');
 
@@ -603,27 +609,59 @@
       return chartStart + x / timelineScale;
     }
 
-    lanes.addEventListener('pointerdown', (event) => {
-      if (event.target.closest('button')) return;
-      dragging = true;
-      try { lanes.setPointerCapture(event.pointerId); } catch (err) { /* ignore */ }
-      setTime(timeFromPointer(event));
-      event.preventDefault();
-    });
+    function endTimelineDrag(event) {
+      if (dragPointerId === null || event.pointerId !== dragPointerId) return;
 
-    lanes.addEventListener('pointermove', (event) => {
-      if (!dragging) return;
-      setTime(timeFromPointer(event));
-    });
+      const moved = dragMoved;
+      const target = event.target;
+      const clickedButton = target && typeof target.closest === 'function' && target.closest('button');
+      const rect = timeline.getBoundingClientRect();
+      const releasedInside = event.clientX >= rect.left && event.clientX <= rect.right &&
+        event.clientY >= rect.top && event.clientY <= rect.bottom;
 
-    function stopDragging(event) {
-      dragging = false;
-      try { lanes.releasePointerCapture(event.pointerId); } catch (err) { /* ignore */ }
+      dragPointerId = null;
+      dragMoved = false;
+      timeline.classList.remove('is-dragging');
+
+      if (moved) {
+        suppressClickUntil = performance.now() + 400;
+      } else if (releasedInside && !clickedButton) {
+        setTime(timeFromPointer(event));
+      }
     }
 
-    lanes.addEventListener('pointerup', stopDragging);
-    lanes.addEventListener('pointercancel', stopDragging);
-    lanes.addEventListener('pointerleave', () => { dragging = false; });
+    timeline.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      dragPointerId = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartScrollLeft = scroll.scrollLeft;
+      dragMoved = false;
+    });
+
+    window.addEventListener('pointermove', (event) => {
+      if (dragPointerId === null || event.pointerId !== dragPointerId) return;
+
+      const delta = event.clientX - dragStartX;
+      if (!dragMoved && Math.abs(delta) > 4) {
+        dragMoved = true;
+        timeline.classList.add('is-dragging');
+      }
+
+      if (dragMoved) {
+        scroll.scrollLeft = dragStartScrollLeft - delta;
+        event.preventDefault();
+      }
+    });
+
+    function cancelTimelineDrag() {
+      dragPointerId = null;
+      dragMoved = false;
+      timeline.classList.remove('is-dragging');
+    }
+
+    window.addEventListener('pointerup', endTimelineDrag);
+    window.addEventListener('pointercancel', endTimelineDrag);
+    window.addEventListener('blur', cancelTimelineDrag);
 
     // Shift + wheel (or a horizontal trackpad gesture) scrolls the timeline.
     scroll.addEventListener('wheel', (event) => {
