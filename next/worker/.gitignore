@@ -1,4 +1,0 @@
-# Wrangler local state and secrets
-.wrangler/
-.dev.vars
-node_modules/
