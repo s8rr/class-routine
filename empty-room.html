@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Empty Room Finder | CSE Routine</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,11 +95,7 @@
 
   </main>
 
-  <footer class="border-t border-neutral-900 bg-[#000000] mt-16">
-    <div class="max-w-2xl mx-auto px-6 py-8 text-center text-xs text-neutral-600 font-mono">
-      By: <a href="https://sabbir.cc" class="text-neutral-400 hover:text-white">sabbir</a>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
 
 <script src="course-names.js"></script>
 <script>
@@ -278,6 +278,7 @@ timeInput.addEventListener("change", runCheck);
 checkBtn.disabled = true;
 loadData();
 </script>
+<script src="footer.js"></script>
 <script src="term.js"></script>
 </body>
 </html>
