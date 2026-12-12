@@ -47,14 +47,12 @@ is **disabled by default**: `tracker.js` does nothing until `ENDPOINT` is set.
 
 - `tracker.js` — sends one anonymous beacon per page load (path, referrer,
   screen size, language, timezone).
-- `worker/` — receives the beacon, enriches it with Cloudflare country/city and
-  device data, stores it in D1, and posts a summary embed to Discord every
-  30 minutes.
-- Raw client IPs are stored and included in the Discord report.
+- The Worker, database schema, and deployment script live in a **separate
+  private repository**, not here.
 - `/next`, `/fallback`, localhost, and automated browsers are skipped.
+- Opt-out links are secret: only people the owner shares a link with can opt out.
 
-Setup, secrets, and deployment steps are in `worker/README.md`. Once deployed,
-set the endpoint in `tracker.js`:
+Once the Worker is deployed, set the endpoint in `tracker.js`:
 
 ```js
 var ENDPOINT = "https://track.sabbir.cc/track";
