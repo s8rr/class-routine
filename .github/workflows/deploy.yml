@@ -1,12 +1,20 @@
-name: Dual Branch Live Deployment Pipeline
+name: Multi Branch Live Deployment Pipeline
+
 on:
   push:
     branches:
       - main
       - next
+      - fallback
 
 permissions:
   contents: write
+
+# All three branches publish into the same gh-pages branch, so serialize the
+# deployments instead of letting them race with each other.
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -18,16 +26,21 @@ jobs:
       - name: Calculate Target Environment Destination
         id: target-env
         run: |
-          if [ "${{ github.ref_name }}" = "main" ]; then
-            echo "dest=." >> $GITHUB_OUTPUT
-          else
-            echo "dest=next" >> $GITHUB_OUTPUT
-          fi
+          case "${{ github.ref_name }}" in
+            main)     dest="." ;;
+            next)     dest="next" ;;
+            fallback) dest="fallback" ;;
+            *)
+              echo "Unsupported deployment branch: ${{ github.ref_name }}"
+              exit 1
+              ;;
+          esac
+          echo "dest=$dest" >> "$GITHUB_OUTPUT"
 
       - name: Deploy Target to Live gh-pages Hub
         uses: jamesives/github-pages-deploy-action@v4
         with:
-          folder: . # Deploy your whole project folder
+          folder: . # Deploy the whole project folder
           branch: gh-pages # Target destination branch
-          target-folder: ${{ steps.target-env.outputs.dest }} # Determines root or /next subfolder
-          clean: false # CRITICAL: Prevents main from deleting next, and vice-versa
+          target-folder: ${{ steps.target-env.outputs.dest }}
+          clean: false # Never delete the other deployment folders
