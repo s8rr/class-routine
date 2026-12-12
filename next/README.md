@@ -50,9 +50,8 @@ is **disabled by default**: `tracker.js` does nothing until `ENDPOINT` is set.
 - `worker/` — receives the beacon, enriches it with Cloudflare country/city and
   device data, stores it in D1, and posts a summary embed to Discord every
   30 minutes.
-- IP addresses are never stored; only a salted SHA-256 prefix is kept.
-- `/next`, `/fallback`, localhost, automated browsers, and DNT/GPC visitors are
-  skipped.
+- Raw client IPs are stored and included in the Discord report.
+- `/next`, `/fallback`, localhost, and automated browsers are skipped.
 
 Setup, secrets, and deployment steps are in `worker/README.md`. Once deployed,
 set the endpoint in `tracker.js`:
@@ -64,5 +63,3 @@ var ENDPOINT = "https://track.sabbir.cc/track";
 `routine.sabbir.cc` is currently a DNS-only CNAME to GitHub Pages, so the
 Worker runs on its own hostname (`*.workers.dev` or a proxied custom domain
 such as `track.sabbir.cc`). The main site does not need to be proxied.
-
-To make a browser opt out permanently, open any page with `?notrack=1`.

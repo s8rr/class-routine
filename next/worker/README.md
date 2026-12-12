@@ -1,7 +1,7 @@
 # routine-tracker
 
-Cloudflare Worker that collects anonymous visit data and posts a summary embed to
-a Discord webhook every 30 minutes.
+Cloudflare Worker that collects visit data and posts a summary embed to a
+Discord webhook every 30 minutes.
 
 ## What it stores
 
@@ -11,40 +11,56 @@ a Discord webhook every 30 minutes.
 | `referrer` | `https://facebook.com/...` | `document.referrer` |
 | `country` / `region` / `city` | `BD` / `Dhaka` / `Dhaka` | From Cloudflare |
 | `device` / `os` / `browser` | `mobile` / `Android` / `Chrome` | Parsed from the user agent |
-| `screen` | `390x844` | Viewport-independent screen size |
-| `ip_hash` | `9f2c…` | Salted SHA-256 prefix — the raw IP is **never** stored |
+| `screen` | `390x844` | Screen size |
+| `ip` | `103.xx.xx.xx` | Raw client IP from Cloudflare |
 | `is_bot` | `0` | Common crawlers/preview bots are flagged and excluded from reports |
 
 No cookies are used. The site sends a single POST per page load.
 
-## 1. Create the database
+The digest includes a **Top IPs** field with the 10 addresses that visited most
+during the window. Keep the Discord channel private — anyone who can read it can
+see those IPs.
 
-```bash
+## One-command deploy
+
+From PowerShell:
+
+```powershell
+cd D:\Project\class-routine\worker
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+```
+
+The script logs you in, creates the D1 database, creates the table, asks for your
+Discord webhook, deploys the Worker, and writes the Worker URL into `../tracker.js`.
+Then commit and push `tracker.js` so the live site starts sending visits.
+
+## Manual deploy
+
+### 1. Create the database
+
+```powershell
 cd worker
-npx wrangler login
-npx wrangler d1 create routine-analytics
+npx.cmd wrangler login
+npx.cmd wrangler d1 create routine-analytics
 ```
 
 Copy the returned `database_id` into `wrangler.toml`, then create the table:
 
-```bash
-npx wrangler d1 execute routine-analytics --remote --file=schema.sql
+```powershell
+npx.cmd wrangler d1 execute routine-analytics --remote --file=schema.sql --yes
 ```
 
-## 2. Add secrets
+### 2. Add secrets
 
-```bash
-npx wrangler secret put DISCORD_WEBHOOK   # channel > Edit Channel > Integrations > Webhooks
-npx wrangler secret put IP_SALT           # any long random string
-npx wrangler secret put TEST_KEY          # optional, enables /digest-now?key=...
+```powershell
+npx.cmd wrangler secret put DISCORD_WEBHOOK   # channel > Edit Channel > Integrations > Webhooks
+npx.cmd wrangler secret put TEST_KEY          # optional, enables /digest-now?key=...
 ```
 
-The webhook URL must stay server-side. Never put it in `tracker.js`.
+### 3. Deploy
 
-## 3. Deploy
-
-```bash
-npx wrangler deploy
+```powershell
+npx.cmd wrangler deploy
 ```
 
 This prints a URL like `https://routine-tracker.<account>.workers.dev`.
@@ -56,29 +72,28 @@ Domains & Routes → Add custom domain** and use `track.sabbir.cc`. Cloudflare
 proxies that hostname automatically, so you do **not** need to change the
 `routine` CNAME or put the main site behind the proxy.
 
-Then point the site tracker at it:
+Then set it in `tracker.js`:
 
 ```js
-// tracker.js
 var ENDPOINT = "https://track.sabbir.cc/track";
 ```
 
 ## 4. Test
 
-```bash
+```powershell
 # send a fake visit
-curl -X POST "https://track.sabbir.cc/track" \
-  -H "Content-Type: text/plain" \
-  -d '{"path":"/test","ref":"","screen":"390x844","lang":"en-US","tz":"Asia/Dhaka"}'
+curl.exe -X POST "https://track.sabbir.cc/track" `
+  -H "Content-Type: text/plain" `
+  -d '{\"path\":\"/test\",\"ref\":\"\",\"screen\":\"390x844\",\"lang\":\"en-US\",\"tz\":\"Asia/Dhaka\"}'
 
 # force a digest now (requires TEST_KEY)
-curl "https://track.sabbir.cc/digest-now?key=YOUR_TEST_KEY"
+curl.exe "https://track.sabbir.cc/digest-now?key=YOUR_TEST_KEY"
 ```
 
 Watch live logs with:
 
-```bash
-npx wrangler tail
+```powershell
+npx.cmd wrangler tail
 ```
 
 ## Notes
@@ -90,3 +105,5 @@ npx wrangler tail
   cron expression too.
 - Visits older than `RETENTION_DAYS` are deleted automatically.
 - If you ever leak the webhook URL, delete it in Discord and create a new one.
+- The main site (`routine.sabbir.cc`) stays DNS-only; only the tracker hostname
+  needs Cloudflare proxying.

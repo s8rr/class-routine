@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS visits (
   browser   TEXT,
   lang      TEXT,
   screen    TEXT,                       -- e.g. 390x844
-  ip_hash   TEXT,                       -- salted SHA-256 prefix, never the raw IP
+  ip        TEXT,                       -- raw client IP
   ua        TEXT,
   is_bot    INTEGER NOT NULL DEFAULT 0,
   colo      TEXT,                       -- Cloudflare data center
@@ -23,4 +23,4 @@ CREATE TABLE IF NOT EXISTS visits (
 
 CREATE INDEX IF NOT EXISTS idx_visits_ts     ON visits (ts);
 CREATE INDEX IF NOT EXISTS idx_visits_window ON visits (ts, is_bot);
-CREATE INDEX IF NOT EXISTS idx_visits_ip     ON visits (ip_hash, ts);
+CREATE INDEX IF NOT EXISTS idx_visits_ip     ON visits (ip, ts);

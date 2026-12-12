@@ -6,9 +6,8 @@
  *
  *   var ENDPOINT = "https://track.sabbir.cc/track";
  *
- * The beacon sends one small POST per page load. It never sends anything
- * identifying: the server derives a country/city from Cloudflare and stores
- * only a salted hash of the IP address.
+ * The beacon sends one small POST per page load. The Worker reads the client
+ * IP from Cloudflare and includes it in the Discord report.
  */
 (function () {
   "use strict";
@@ -32,30 +31,8 @@
     return;
   }
 
-  // Skip automated browsers and pre-rendering unless explicitly forced.
-  var params;
-  try {
-    params = new URLSearchParams(location.search);
-  } catch (e) {
-    params = null;
-  }
-  var forced = params && params.has("track");
-  if (navigator.webdriver === true && !forced) return;
-
-  // Respect Do Not Track / Global Privacy Control.
-  var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-  if (!forced && (dnt === "1" || dnt === "yes" || navigator.globalPrivacyControl === true)) {
-    return;
-  }
-
-  // Local opt-out: visit any page with ?notrack=1 to stop reporting.
-  try {
-    if (params && params.has("notrack")) {
-      localStorage.setItem("routine-notrack", "1");
-      return;
-    }
-    if (!forced && localStorage.getItem("routine-notrack") === "1") return;
-  } catch (e) {}
+  // Skip automated browsers and pre-rendering.
+  if (navigator.webdriver === true) return;
 
   var payload = JSON.stringify({
     path: path,

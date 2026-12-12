@@ -126,7 +126,7 @@ async function handleTrack(request, env, cors) {
     browser: detectBrowser(ua),
     lang: clean(data.lang, 20),
     screen: clean(data.screen, 20),
-    ip_hash: await hashIp(ip, env),
+    ip: clean(ip, 45) || null,
     ua,
     is_bot: isBot,
     colo: clean(cf.colo, 10),
@@ -137,7 +137,7 @@ async function handleTrack(request, env, cors) {
     await env.DB.prepare(
       `INSERT INTO visits
         (ts, path, referrer, country, region, city, timezone,
-         device, os, browser, lang, screen, ip_hash, ua, is_bot, colo, asn)
+         device, os, browser, lang, screen, ip, ua, is_bot, colo, asn)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
@@ -153,7 +153,7 @@ async function handleTrack(request, env, cors) {
         row.browser,
         row.lang,
         row.screen,
-        row.ip_hash,
+        row.ip,
         row.ua,
         row.is_bot,
         row.colo,
@@ -177,7 +177,7 @@ async function sendDigest(env, start, end) {
 
   const total = await db
     .prepare(
-      `SELECT COUNT(*) AS visits, COUNT(DISTINCT ip_hash) AS uniques
+      `SELECT COUNT(*) AS visits, COUNT(DISTINCT ip) AS uniques
          FROM visits
         WHERE ts >= ? AND ts < ? AND is_bot = 0`
     )
@@ -197,7 +197,7 @@ async function sendDigest(env, start, end) {
       THEN substr(path, 1, instr(path, '?') - 1)
       ELSE path END`;
 
-  const [pages, countries, cities, devices, referrers] = await Promise.all([
+  const [pages, countries, cities, devices, referrers, ips] = await Promise.all([
     db
       .prepare(
         `SELECT ${pageExpr} AS page, COUNT(*) AS c
@@ -246,6 +246,16 @@ async function sendDigest(env, start, end) {
       )
       .bind(start, end)
       .all(),
+    db
+      .prepare(
+        `SELECT ip, COUNT(*) AS c
+           FROM visits
+          WHERE ts >= ? AND ts < ? AND is_bot = 0
+            AND ip IS NOT NULL AND ip != ''
+          GROUP BY ip ORDER BY c DESC LIMIT 10`
+      )
+      .bind(start, end)
+      .all(),
   ]);
 
   const pagesText = (pages.results || [])
@@ -263,6 +273,9 @@ async function sendDigest(env, start, end) {
   const referrersText = (referrers.results || [])
     .map((r) => `${hostOf(r.referrer)} — ${fmt(r.c)}`)
     .join("\n");
+  const ipsText = (ips.results || [])
+    .map((r) => `${r.ip} — ${fmt(r.c)}`)
+    .join("\n");
 
   const tz = env.DIGEST_TIMEZONE || "Asia/Dhaka";
   const windowLabel = `${Math.round(windowMs(env) / 60000)} min`;
@@ -273,6 +286,7 @@ async function sendDigest(env, start, end) {
     { name: "Devices", value: devicesText, inline: true },
     { name: "Cities", value: citiesText, inline: true },
     { name: "Referrers", value: referrersText, inline: true },
+    { name: "Top IPs", value: ipsText, inline: true },
   ]
     .filter((f) => f.value)
     .map((f) => ({ ...f, value: truncate(f.value, 1024) }));
@@ -363,17 +377,6 @@ function clean(value, max) {
     .replace(/[\u0000-\u001f\u007f]/g, "")
     .trim()
     .slice(0, max);
-}
-
-async function hashIp(ip, env) {
-  if (!ip) return null;
-  const salt = env.IP_SALT || "routine-tracker-default-salt";
-  const data = new TextEncoder().encode(`${ip}|${salt}`);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(digest)]
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 32);
 }
 
 function detectDevice(ua) {
