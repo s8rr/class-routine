@@ -39,7 +39,7 @@
       links: [
         ['Course Catalog', 'course.html'],
         ['Routine Images', 'img.html'],
-        ['Archive Gallery', 'archive/gallery.html']
+        ['Routine Archive', 'archive/gallery.html']
       ]
     }
   ];
