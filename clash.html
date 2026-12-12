@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clash Finder | CSE Routine | Fall 2026</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>body{font-family:'Inter',sans-serif}</style>
@@ -38,6 +42,8 @@
 
   <div id="out" class="space-y-4"></div>
 </main>
+
+<div id="site-footer"></div>
 
 <script src="course-names.js"></script>
 <script>
@@ -171,6 +177,7 @@ document.addEventListener("click", e=>{
   }catch(err){ $("out").innerHTML = '<div class="text-sm font-mono text-red-400">Could not load data/routine_data.json</div>'; }
 })();
 </script>
+<script src="footer.js"></script>
 <script src="term.js"></script>
 </body>
 </html>

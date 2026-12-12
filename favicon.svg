@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CSE Class Routine">
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+  <rect x="11" y="16" width="42" height="36" rx="6" fill="#ffffff"/>
+  <rect x="18" y="11" width="4" height="10" rx="2" fill="#ffffff"/>
+  <rect x="42" y="11" width="4" height="10" rx="2" fill="#ffffff"/>
+  <circle cx="23" cy="33" r="2.5" fill="#2563eb"/>
+  <circle cx="32" cy="33" r="2.5" fill="#2563eb"/>
+  <circle cx="41" cy="33" r="2.5" fill="#2563eb"/>
+  <circle cx="23" cy="42" r="2.5" fill="#2563eb"/>
+  <circle cx="32" cy="42" r="2.5" fill="#93c5fd"/>
+  <circle cx="41" cy="42" r="2.5" fill="#2563eb"/>
+</svg>

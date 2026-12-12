@@ -1,202 +1,345 @@
-// ── Config ──────────────────────────────────────────────────────────────
-// Filenames are discovered automatically via the GitHub Contents API, so
-// dropping a new image into routine_images/ and pushing is all that's
-// needed — no manual list to maintain. Update owner/repo/branch below if
-// this site ever moves to a different repository.
-const GALLERY_CONFIG = {
-    owner: 's8rr',
-    repo: 'class-routine',
-    branch: 'main',
-    path: 'routine_images',
-};
+// Archived routine viewer.
+// Reads archive/sessions.json, then loads archive/<folder>/routine_data.json.
+// No GitHub API calls: archived sessions work offline and cannot be rate-limited.
+(function () {
+    'use strict';
 
-// Optional manual backstop. Only used if the GitHub API lookup fails (e.g.
-// no network, rate-limited, or running off GitHub Pages). Anything listed
-// here is merged in alongside whatever the API finds.
-const MANUAL_FALLBACK_IMAGES = [
-    // 'section_61_A.jpg',
-    // 'section_61_B.jpg',
-];
+    var DAYS = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'];
+    var ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
 
-const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
+    var el = {
+        status: document.getElementById('archive-status'),
+        sessionSelect: document.getElementById('session-select'),
+        sessionMeta: document.getElementById('session-meta'),
+        empty: document.getElementById('archive-empty'),
+        emptyTitle: document.getElementById('archive-empty-title'),
+        emptyBody: document.getElementById('archive-empty-body'),
+        view: document.getElementById('archive-view'),
+        term: document.getElementById('archive-term'),
+        source: document.getElementById('archive-source'),
+        semesterGrid: document.getElementById('semester-grid'),
+        sectionSelect: document.getElementById('section-select'),
+        summary: document.getElementById('section-summary'),
+        weekGrid: document.getElementById('week-grid'),
+        noClasses: document.getElementById('no-classes'),
+        printBtn: document.getElementById('print-btn')
+    };
 
-// ── DOM refs ────────────────────────────────────────────────────────────
-const galleryMount = document.getElementById('gallery-mount');
-const galleryEmpty = document.getElementById('gallery-empty');
-const galleryEmptyTitle = document.getElementById('gallery-empty-title');
-const galleryEmptyBody = document.getElementById('gallery-empty-body');
-const galleryCount = document.getElementById('gallery-count');
-const galleryStatus = document.getElementById('gallery-status');
-const filterInput = document.getElementById('filter-input');
+    var state = {
+        sessions: [],
+        session: null,
+        data: null,
+        semester: null,
+        section: null
+    };
 
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxCaption = document.getElementById('lightbox-caption');
-
-let allImages = [];
-let visibleImages = [];
-let currentIndex = -1;
-
-// ── Helpers ─────────────────────────────────────────────────────────────
-function setStatus(label, colorClass) {
-    galleryStatus.textContent = label;
-    galleryStatus.className = colorClass;
-}
-
-function toEntry(name) {
-    return { name, src: `${GALLERY_CONFIG.path}/${encodeURIComponent(name)}` };
-}
-
-function dedupeByName(images) {
-    const seen = new Map();
-    images.forEach((img) => seen.set(img.name, img));
-    return Array.from(seen.values());
-}
-
-function sortByName(images) {
-    return images
-        .slice()
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
-}
-
-async function fetchImageList() {
-    const { owner, repo, branch, path } = GALLERY_CONFIG;
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`;
-    const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error('Unexpected response shape');
-    return data
-        .filter((item) => item.type === 'file' && IMAGE_EXT.test(item.name))
-        .map((item) => toEntry(item.name));
-}
-
-// ── Rendering ───────────────────────────────────────────────────────────
-function renderGallery(images) {
-    galleryMount.innerHTML = '';
-
-    if (images.length === 0) {
-        galleryMount.classList.add('hidden');
-        galleryEmpty.classList.remove('hidden');
-        return;
-    }
-    galleryMount.classList.remove('hidden');
-    galleryEmpty.classList.add('hidden');
-
-    images.forEach((img, index) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.setAttribute('aria-label', `Open ${img.name}`);
-        card.className =
-            'group bg-[#050505] border border-neutral-900 hover:border-neutral-700 rounded-xl overflow-hidden text-left transition-colors focus:outline-none focus-visible:border-blue-500/60';
-
-        const imgWrap = document.createElement('div');
-        imgWrap.className = 'aspect-[4/3] bg-[#0a0a0a] overflow-hidden';
-
-        const imageEl = document.createElement('img');
-        imageEl.src = img.src;
-        imageEl.alt = img.name;
-        imageEl.loading = 'lazy';
-        imageEl.decoding = 'async';
-        imageEl.className = 'w-full h-full object-cover group-hover:opacity-90 transition-opacity';
-        imageEl.onerror = () => card.remove();
-
-        const caption = document.createElement('div');
-        caption.className = 'px-3 py-2 text-[11px] font-mono text-neutral-500 truncate';
-        caption.textContent = img.name;
-
-        imgWrap.appendChild(imageEl);
-        card.appendChild(imgWrap);
-        card.appendChild(caption);
-        card.addEventListener('click', () => openLightbox(index));
-
-        galleryMount.appendChild(card);
-    });
-}
-
-function applyFilter() {
-    const query = filterInput.value.trim().toLowerCase();
-    visibleImages = query
-        ? allImages.filter((img) => img.name.toLowerCase().includes(query))
-        : allImages.slice();
-
-    renderGallery(visibleImages);
-    galleryCount.textContent = `${visibleImages.length} image${visibleImages.length === 1 ? '' : 's'}`;
-}
-
-// ── Lightbox ────────────────────────────────────────────────────────────
-function openLightbox(index) {
-    currentIndex = index;
-    updateLightboxImage();
-    lightbox.classList.remove('hidden');
-    lightbox.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-    lightbox.classList.add('hidden');
-    lightbox.classList.remove('flex');
-    document.body.style.overflow = '';
-}
-
-function updateLightboxImage() {
-    const img = visibleImages[currentIndex];
-    if (!img) return;
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.name;
-    lightboxCaption.textContent = img.name;
-}
-
-function showNext() {
-    if (visibleImages.length === 0) return;
-    currentIndex = (currentIndex + 1) % visibleImages.length;
-    updateLightboxImage();
-}
-
-function showPrev() {
-    if (visibleImages.length === 0) return;
-    currentIndex = (currentIndex - 1 + visibleImages.length) % visibleImages.length;
-    updateLightboxImage();
-}
-
-document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-next').addEventListener('click', showNext);
-document.getElementById('lightbox-prev').addEventListener('click', showPrev);
-lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') showNext();
-    if (e.key === 'ArrowLeft') showPrev();
-});
-
-filterInput.addEventListener('input', applyFilter);
-
-// ── Init ────────────────────────────────────────────────────────────────
-async function init() {
-    const manualImages = MANUAL_FALLBACK_IMAGES.map(toEntry);
-
-    try {
-        const apiImages = await fetchImageList();
-        allImages = sortByName(dedupeByName([...apiImages, ...manualImages]));
-        setStatus('Synced', 'text-green-500');
-    } catch (err) {
-        console.warn('GitHub API lookup failed, using manual fallback list:', err);
-        allImages = sortByName(manualImages);
-        setStatus(manualImages.length ? 'Local fallback' : 'Offline', manualImages.length ? 'text-amber-500' : 'text-red-500');
+    function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
     }
 
-    if (allImages.length === 0) {
-        galleryEmptyTitle.textContent = 'No images found';
-        galleryEmptyBody.textContent =
-            galleryStatus.textContent === 'Synced'
-                ? `routine_images/ is empty right now. Drop image files into that folder and push — they'll show up here automatically.`
-                : `Couldn't reach the GitHub API to list routine_images/. Add filenames to MANUAL_FALLBACK_IMAGES at the top of gallery.js, or check your connection.`;
+    function setStatus(text, tone) {
+        var colors = {
+            idle: 'text-neutral-500',
+            loading: 'text-amber-500',
+            ready: 'text-green-500',
+            error: 'text-red-500'
+        };
+        el.status.textContent = text;
+        el.status.className = 'text-[11px] font-mono shrink-0 ' + (colors[tone] || colors.idle);
     }
 
-    applyFilter();
-}
+    function loadJson(url) {
+        return fetch(url, { cache: 'no-store' }).then(function (response) {
+            if (!response.ok) throw new Error(url + ' returned ' + response.status);
+            return response.json();
+        });
+    }
 
-init();
+    function ordinal(number) {
+        var n = Number(number);
+        return ORDINAL[n - 1] || (number + 'th');
+    }
+
+    function parseClock(token) {
+        var text = String(token || '').trim();
+        var match = text.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+        if (!match) return 0;
+
+        var hours = Number(match[1]);
+        var minutes = Number(match[2]);
+        var meridiem = (match[3] || '').toUpperCase();
+
+        if (meridiem === 'PM' && hours !== 12) hours += 12;
+        if (meridiem === 'AM' && hours === 12) hours = 0;
+        return (hours * 60) + minutes;
+    }
+
+    function classStart(item) {
+        return parseClock(String(item && item.time || '').split('-')[0]);
+    }
+
+    function courseTitle(code) {
+        try {
+            return typeof courseName === 'function' ? courseName(code) : '';
+        } catch (err) {
+            return '';
+        }
+    }
+
+    function fillSessionSelect() {
+        el.sessionSelect.innerHTML = '';
+        state.sessions.forEach(function (session) {
+            var option = document.createElement('option');
+            option.value = session.id;
+            option.textContent = session.label;
+            el.sessionSelect.appendChild(option);
+        });
+        el.sessionSelect.disabled = state.sessions.length === 0;
+    }
+
+    function showError(title, message) {
+        setStatus('Error', 'error');
+        el.view.hidden = true;
+        el.empty.classList.remove('hidden');
+        el.emptyTitle.textContent = title;
+        el.emptyBody.textContent = message;
+    }
+
+    function updateUrl() {
+        var url = new URL(window.location.href);
+        if (state.session) url.searchParams.set('session', state.session.id);
+        if (state.semester) url.searchParams.set('sem', state.semester);
+        if (state.section) url.searchParams.set('section', state.section);
+        window.history.replaceState(null, '', url);
+    }
+
+    function renderSemesterButtons() {
+        el.semesterGrid.innerHTML = '';
+        var semesters = state.data && Array.isArray(state.data.semesters) ? state.data.semesters : [];
+
+        semesters.forEach(function (semester) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = 'SEM ' + semester;
+            button.setAttribute('aria-pressed', String(semester === state.semester));
+
+            var base = 'px-2.5 py-1.5 rounded-md text-[11px] font-semibold tracking-wide border transition-colors';
+            var active = 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-500/30';
+            var inactive = 'bg-[#0a0a0a] border-neutral-800 text-neutral-400 hover:bg-neutral-900 hover:text-white hover:border-neutral-700';
+            button.className = base + ' ' + (semester === state.semester ? active : inactive);
+
+            button.addEventListener('click', function () {
+                if (semester === state.semester) return;
+                state.semester = semester;
+                renderSemesterButtons();
+                populateSections();
+                renderWeek();
+                updateUrl();
+            });
+
+            el.semesterGrid.appendChild(button);
+        });
+    }
+
+    function sectionsForSemester(semester) {
+        var data = state.data || {};
+        var grouped = data.sections_by_semester && data.sections_by_semester[semester];
+        if (Array.isArray(grouped) && grouped.length) return grouped.slice();
+
+        return (Array.isArray(data.sections) ? data.sections : []).filter(function (section) {
+            return String(section).indexOf(String(semester)) === 0;
+        });
+    }
+
+    function populateSections(preferredSection) {
+        var sections = sectionsForSemester(state.semester);
+        el.sectionSelect.innerHTML = '';
+
+        sections.forEach(function (section) {
+            var option = document.createElement('option');
+            option.value = section;
+            option.textContent = 'Section ' + section;
+            el.sectionSelect.appendChild(option);
+        });
+
+        if (!sections.length) {
+            state.section = null;
+            el.sectionSelect.disabled = true;
+            var empty = document.createElement('option');
+            empty.value = '';
+            empty.textContent = 'No sections';
+            el.sectionSelect.appendChild(empty);
+            return;
+        }
+
+        state.section = sections.indexOf(preferredSection) !== -1 ? preferredSection : sections[0];
+        el.sectionSelect.value = state.section;
+        el.sectionSelect.disabled = false;
+    }
+
+    function classCard(item) {
+        var code = item && item.subject ? item.subject : 'Class';
+        var title = courseTitle(code);
+        var teacher = item && item.teacher
+            ? '<span class="bg-[#111] border border-neutral-800 px-2 py-0.5 rounded text-neutral-300">' + esc(item.teacher) + '</span>'
+            : '';
+        var room = item && item.room
+            ? '<span class="bg-[#111] border border-neutral-800 px-2 py-0.5 rounded text-blue-400">Room ' + esc(item.room) + '</span>'
+            : '';
+
+        return '<article class="rounded-lg border border-neutral-900 bg-[#0a0a0a] p-3 space-y-1.5">' +
+            '<p class="text-[10px] font-mono text-blue-400/90">' + esc(item && item.time) + '</p>' +
+            '<h4 class="text-sm font-semibold text-white tracking-tight break-words">' + esc(code) + '</h4>' +
+            (title ? '<p class="text-[11px] leading-snug text-neutral-500">' + esc(title) + '</p>' : '') +
+            '<div class="flex flex-wrap gap-1 pt-1 text-[10px] font-mono">' + teacher + room + '</div>' +
+            '</article>';
+    }
+
+    function dayColumn(day, items) {
+        var sorted = items.slice().sort(function (a, b) {
+            return classStart(a) - classStart(b);
+        });
+
+        var body = sorted.length
+            ? sorted.map(classCard).join('')
+            : '<p class="text-[10px] font-mono text-neutral-600 py-4 text-center">No classes</p>';
+
+        return '<section class="arc-day rounded-xl border border-neutral-900 bg-[#050505] p-3">' +
+            '<header class="flex items-center justify-between gap-2 border-b border-neutral-900 pb-2">' +
+            '<h3 class="text-[11px] font-mono font-medium tracking-wide text-white">' + esc(day.toUpperCase()) + '</h3>' +
+            '<span class="text-[10px] font-mono text-neutral-600">' + sorted.length + '</span>' +
+            '</header>' +
+            '<div class="space-y-2 mt-3">' + body + '</div>' +
+            '</section>';
+    }
+
+    function renderWeek() {
+        var routine = state.data && state.data.weekly_routine
+            ? state.data.weekly_routine[state.section] || {}
+            : {};
+
+        var total = 0;
+        var html = DAYS.map(function (day) {
+            var items = Array.isArray(routine[day]) ? routine[day] : [];
+            total += items.length;
+            return dayColumn(day, items);
+        }).join('');
+
+        el.summary.textContent = ordinal(state.semester) + ' Semester · Section ' + state.section +
+            ' · ' + total + ' class' + (total === 1 ? '' : 'es') + ' per week';
+
+        el.weekGrid.innerHTML = html;
+        el.weekGrid.classList.toggle('hidden', total === 0);
+        el.noClasses.classList.toggle('hidden', total !== 0);
+    }
+
+    function openSession(session, initial) {
+        state.session = session;
+        state.data = null;
+        state.semester = null;
+        state.section = null;
+
+        setStatus('Loading ' + session.label + '…', 'loading');
+        el.sessionSelect.disabled = true;
+        el.empty.classList.add('hidden');
+        el.view.hidden = true;
+
+        return loadJson(encodeURI(session.folder) + '/routine_data.json').then(function (data) {
+            state.data = data;
+
+            var semesters = Array.isArray(data.semesters) ? data.semesters : [];
+            var wantedSemester = initial && initial.semester;
+            state.semester = semesters.indexOf(wantedSemester) !== -1
+                ? wantedSemester
+                : semesters[0] || null;
+
+            if (!state.semester) throw new Error('No semesters found in this archived routine.');
+
+            var sectionCount = Array.isArray(data.sections) ? data.sections.length : 0;
+            el.term.textContent = session.label;
+            el.source.textContent = 'archive/' + session.folder + '/routine_data.json · ' +
+                sectionCount + ' section' + (sectionCount === 1 ? '' : 's');
+            el.sessionMeta.textContent = 'Archived session · ' + sectionCount + ' sections';
+
+            renderSemesterButtons();
+            populateSections(initial && initial.section);
+            renderWeek();
+            updateUrl();
+
+            el.view.hidden = false;
+            el.empty.classList.add('hidden');
+            setStatus('Loaded', 'ready');
+        }).catch(function (error) {
+            console.error(error);
+            showError(
+                'Could not load this session',
+                'The folder archive/' + session.folder + '/ is missing a valid routine_data.json file.'
+            );
+        }).then(function () {
+            el.sessionSelect.disabled = false;
+        });
+    }
+
+    function init() {
+        loadJson('sessions.json').then(function (manifest) {
+            var sessions = Array.isArray(manifest) ? manifest : manifest && manifest.sessions;
+            if (!Array.isArray(sessions) || sessions.length === 0) {
+                throw new Error('No archived sessions listed in archive/sessions.json.');
+            }
+
+            state.sessions = sessions.map(function (session) {
+                return {
+                    id: session.id || session.folder,
+                    label: session.label || session.id || session.folder,
+                    folder: session.folder || session.id
+                };
+            }).filter(function (session) {
+                return !!session.folder;
+            });
+
+            if (state.sessions.length === 0) {
+                throw new Error('No valid session folders listed in archive/sessions.json.');
+            }
+
+            fillSessionSelect();
+
+            var params = new URLSearchParams(window.location.search);
+            var wantedId = params.get('session');
+            var session = state.sessions.filter(function (item) {
+                return item.id === wantedId;
+            })[0] || state.sessions[0];
+
+            el.sessionSelect.value = session.id;
+            openSession(session, {
+                semester: params.get('sem'),
+                section: params.get('section')
+            });
+        }).catch(function (error) {
+            console.error(error);
+            fillSessionSelect();
+            el.sessionSelect.innerHTML = '<option value="">No sessions</option>';
+            showError('Archive unavailable', error.message || 'Could not read archive/sessions.json.');
+        });
+
+        el.sessionSelect.addEventListener('change', function (event) {
+            var session = state.sessions.filter(function (item) {
+                return item.id === event.target.value;
+            })[0];
+            if (session) openSession(session);
+        });
+
+        el.sectionSelect.addEventListener('change', function (event) {
+            state.section = event.target.value;
+            renderWeek();
+            updateUrl();
+        });
+
+        el.printBtn.addEventListener('click', function () {
+            window.print();
+        });
+    }
+
+    init();
+})();
