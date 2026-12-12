@@ -16,8 +16,10 @@
   :root { color-scheme: dark; }
   body { font-family: 'Inter', sans-serif; background: #000; }
 
-  .timeline-drag { cursor: ew-resize; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .timeline-drag { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .timeline-drag.is-dragging { cursor: grabbing; }
   .tl-bar {
+    cursor: pointer;
     transition: filter .15s ease, outline-color .15s ease, transform .15s ease;
     outline: 2px solid transparent;
     outline-offset: -2px;
@@ -164,16 +166,16 @@
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h2 class="text-white text-base font-semibold tracking-tight">Day timeline</h2>
-          <p class="text-xs text-neutral-500">Drag the slider, click a class, or drag across the timeline to go forward and back in time.</p>
+          <p class="text-xs text-neutral-500">Left-click and drag the timeline to scroll left/right, click a class, or use the slider to change the selected time.</p>
         </div>
         <div id="legend" class="flex flex-wrap gap-2 text-[10px] font-mono text-neutral-500"></div>
       </div>
 
       <div class="border border-neutral-900 rounded-lg overflow-hidden bg-[#030303]">
         <div id="timeline-scroll" class="overflow-x-auto overflow-y-hidden">
-          <div id="timeline-inner" class="relative min-w-full" style="height: 120px;">
+          <div id="timeline-inner" class="relative min-w-full timeline-drag" style="height: 120px;">
             <div id="timeline-ticks" class="absolute inset-x-0 top-0 h-7 border-b border-neutral-900"></div>
-            <div id="timeline-lanes" class="absolute inset-x-0 top-7 bottom-0 timeline-drag"></div>
+            <div id="timeline-lanes" class="absolute inset-x-0 top-7 bottom-0"></div>
             <div id="timeline-playhead" class="tl-playhead absolute top-0 bottom-0 z-20 pointer-events-none" style="left: 0;">
               <div class="absolute inset-y-0 left-0 w-px bg-white/70"></div>
               <div class="absolute top-0 -translate-x-1/2 bg-white text-black text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-b whitespace-nowrap shadow" id="playhead-label">--:--</div>
