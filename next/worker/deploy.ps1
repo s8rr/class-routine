@@ -49,7 +49,19 @@ if (-not $dbId) {
     if ($existing -and $existing.uuid) {
         $dbId = $existing.uuid
         Write-Host "Found existing database: $dbId"
-    } else {
+    }
+
+    if (-not $dbId) {
+        # Older Wrangler versions may not support `d1 list --json`.
+        $infoRaw = (& npx.cmd --yes wrangler@latest d1 info routine-analytics --json 2>$null | Out-String)
+        $infoMatch = [regex]::Match($infoRaw, '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})')
+        if ($infoMatch.Success) {
+            $dbId = $infoMatch.Groups[1].Value
+            Write-Host "Found existing database: $dbId"
+        }
+    }
+
+    if (-not $dbId) {
         Write-Host "Creating database 'routine-analytics'..."
         $createRaw = (& npx.cmd --yes wrangler@latest d1 create routine-analytics 2>&1 | Out-String)
         Write-Host $createRaw
