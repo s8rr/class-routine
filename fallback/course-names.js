@@ -1,0 +1,46 @@
+// Short course codes used in the routine -> full course names (from course.html catalog)
+const COURSE_NAMES = {
+  AI: "Artificial Intelligence", AIL: "Artificial Intelligence Laboratory",
+  ALGO: "Algorithms", ALGOL: "Algorithms Laboratory",
+  BDA: "Big Data Analytics", BDAL: "Big Data Analytics Laboratory",
+  BME: "Biology for Engineers", BS: "Bangladesh Studies",
+  CC: "Cloud Computing", CCL: "Cloud Computing Laboratory",
+  CLOUDC: "Cloud Computing", CLOUDCL: "Cloud Computing Laboratory",
+  CCS: "Computer and Cyber Security",
+  CENG: "Communicative English", CFE: "Computer Fundamentals and Ethics",
+  CGVA: "Coordinate Geometry & Vector Analysis",
+  CN: "Computer Networks", CNL: "Computer Networks Laboratory",
+  COA: "Computer Organization & Architecture", CPL: "Competitive Programming Laboratory",
+  DBMS: "Database Management Systems", DBMSL: "Database Management Systems Laboratory",
+  DC: "Data Communication",
+  DEPT: "Digital Electronics and Pulse Technique", DEPTL: "Digital Electronics and Pulse Technique Laboratory",
+  DIC: "Differential and Integral Calculus", DM: "Data Mining",
+  DMNT: "Discrete Mathematics and Number Theory",
+  DS: "Data Structures", DSL: "Data Structures Laboratory",
+  EDC: "Electronics Devices and Circuits", EDCL: "Electronics Devices and Circuits Laboratory",
+  EE: "Engineering Economics", FBL: "Functional Bengali Language",
+  FMA: "Financial and Managerial Accounting", GE: "General English",
+  ICMP: "Introduction to Classical & Modern Physics",
+  IEE: "Introduction to Electrical Engineering", IEEL: "Introduction to Electrical Engineering Laboratory",
+  IP: "Internet Programming", ISD: "Information System Design",
+  MAD: "Mobile Application Development", MED: "Mechanical Engineering Drawing",
+  ML: "Machine Learning", MLL: "Machine Learning Laboratory",
+  MLADE: "Matrix, Linear Algebra, Differential Equation",
+  MLDAE: "Matrix, Linear Algebra, Differential Equation",
+  MLDE: "Matrix, Linear Algebra, Differential Equation",
+  MM: "Microprocessors & Microcontrollers", MML: "Microprocessors and Microcontrollers Laboratory",
+  NM: "Numerical Methods",
+  OOP: "Object Oriented Programming", OOPL: "Object Oriented Programming Laboratory",
+  OS: "Operating Systems", OSL: "Operating Systems Laboratory",
+  PF: "Programming Fundamentals", PFL: "Programming Fundamentals Laboratory",
+  PHYL: "Physics Laboratory", PME: "Project Management and Entrepreneurship",
+  SAP: "Statistics and Probability", SDP: "Software Development Project",
+  SE: "Software Engineering", SEL: "Software Engineering Laboratory",
+  SEEP: "Society, Engineering Ethics and Environmental Protection",
+  STQA: "Software Testing and Quality Assurance", STQAL: "Software Testing and Quality Assurance Laboratory",
+  TC: "Theory of Computation", TWP: "Technical Writing and Presentation"
+};
+// courseName("sdp") -> "Software Development Project" ("" if unknown)
+function courseName(code) {
+  return COURSE_NAMES[String(code || "").trim().toUpperCase()] || "";
+}
