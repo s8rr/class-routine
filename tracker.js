@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://tracker.unknownport.com/";
+  var ENDPOINT = "https://tracker.unknownport.com/track";
 
   if (!ENDPOINT) return;
   if (location.protocol !== "http:" && location.protocol !== "https:") return;
