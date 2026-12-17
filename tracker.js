@@ -1,13 +1,12 @@
 /**
- * Routine analytics beacon.
+ * Routine analytics + journey tracker.
  *
- * Leave ENDPOINT empty to disable tracking. After deploying the Worker
- * (see the private routine-tracker repository) set it to the /track URL:
+ * Sends a pageview to the Cloudflare Worker on load, stores the returned
+ * session id in localStorage (the Worker is on a different origin, so cookies
+ * cannot be shared), and sends clicks, selects, submits and SPA navigations
+ * as events tied to that session.
  *
- *   var ENDPOINT = "https://track.sabbir.cc/track";
- *
- * The Worker reads the client IP from Cloudflare and includes it in the
- * Discord report.
+ * Leave ENDPOINT empty to disable tracking.
  *
  * Opt-out links (only people you share them with can use them):
  *   https://routine.sabbir.cc/?optout=KEY
@@ -22,6 +21,8 @@
   if (location.protocol !== "http:" && location.protocol !== "https:") return;
 
   var base = ENDPOINT.replace(/\/track\/?$/, "");
+  var EVENT_ENDPOINT = base + "/event";
+  var SID_KEY = "routine-sid";
 
   var params;
   try {
@@ -30,12 +31,13 @@
     params = null;
   }
 
-  function post(path, key) {
+  function postKey(path, key) {
     try {
       return fetch(base + path, {
         method: "POST",
         mode: "cors",
         credentials: "omit",
+        keepalive: true,
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify({ key: key }),
       })
@@ -79,10 +81,11 @@
   // Secret opt-out link. The Worker verifies the key and records this IP.
   var optOutKey = params && params.get("optout");
   if (optOutKey) {
-    post("/optout", optOutKey).then(function (ok) {
+    postKey("/optout", optOutKey).then(function (ok) {
       if (ok) {
         try {
           localStorage.setItem("routine-optout", "1");
+          localStorage.removeItem(SID_KEY);
         } catch (e) {}
         cleanUrl();
         showToast("Analytics is now off for this browser and network.");
@@ -96,7 +99,7 @@
   // Secret opt-in link (undo an opt-out).
   var optInKey = params && params.get("optin");
   if (optInKey) {
-    post("/optin", optInKey).then(function (ok) {
+    postKey("/optin", optInKey).then(function (ok) {
       if (ok) {
         try {
           localStorage.removeItem("routine-optout");
@@ -131,29 +134,50 @@
   // Skip automated browsers and pre-rendering.
   if (navigator.webdriver === true) return;
 
-  var payload = JSON.stringify({
-    path: path,
-    ref: document.referrer || "",
-    screen: (screen.width || 0) + "x" + (screen.height || 0),
-    lang: navigator.language || "",
-    tz: (function () {
-      try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      } catch (e) {
-        return "";
-      }
-    })(),
-  });
+  // ---- session state ---------------------------------------------------
 
-  function send() {
+  var sid = null;
+  try {
+    sid = localStorage.getItem(SID_KEY);
+  } catch (e) {}
+  if (sid && !/^[a-zA-Z0-9-]{8,64}$/.test(sid)) sid = null;
+
+  var pending = [];
+
+  function saveSid(value) {
+    sid = value;
     try {
-      if (navigator.sendBeacon) {
-        // text/plain keeps this a simple cross-origin request (no preflight).
-        var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
-        if (navigator.sendBeacon(ENDPOINT, blob)) return;
-      }
+      localStorage.setItem(SID_KEY, value);
     } catch (e) {}
+  }
 
+  function clearSid() {
+    sid = null;
+    try {
+      localStorage.removeItem(SID_KEY);
+    } catch (e) {}
+  }
+
+  function basePayload() {
+    return {
+      path: location.pathname,
+      ref: document.referrer || "",
+      screen: (screen.width || 0) + "x" + (screen.height || 0),
+      lang: navigator.language || "",
+      tz: (function () {
+        try {
+          return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        } catch (e) {
+          return "";
+        }
+      })(),
+      title: document.title || "",
+    };
+  }
+
+  function sendTrack() {
+    var data = basePayload();
+    if (sid) data.sid = sid;
     try {
       fetch(ENDPOINT, {
         method: "POST",
@@ -161,17 +185,228 @@
         credentials: "omit",
         keepalive: true,
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: payload,
-      }).catch(function () {});
+        body: JSON.stringify(data),
+      })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (out) {
+          if (out && out.sid) {
+            saveSid(out.sid);
+            flush();
+          }
+        })
+        .catch(function () {});
     } catch (e) {}
+  }
+
+  function postEvent(ev) {
+    try {
+      fetch(EVENT_ENDPOINT, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(ev),
+      })
+        .then(function (res) {
+          if (res.status === 404 && !ev._retried) {
+            // Session expired or not stored yet: start a new one and retry once.
+            ev._retried = true;
+            clearSid();
+            if (pending.length < 100) pending.push(ev);
+            sendTrack();
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  function flush() {
+    if (!sid || !pending.length) return;
+    var batch = pending.splice(0, pending.length);
+    for (var i = 0; i < batch.length; i++) {
+      batch[i].sid = sid;
+      postEvent(batch[i]);
+    }
+  }
+
+  function sendEvent(type, target, action, detail) {
+    var ev = {
+      sid: sid || "",
+      type: type,
+      target: String(target || "").slice(0, 200),
+      action: action || "",
+      detail: detail || {},
+      path: location.pathname,
+      ref: document.referrer || "",
+    };
+    if (!sid) {
+      if (pending.length < 100) pending.push(ev);
+      return;
+    }
+    postEvent(ev);
+  }
+
+  // ---- detail helpers --------------------------------------------------
+
+  function textOf(el, max) {
+    if (!el) return "";
+    var t = "";
+    if (el.getAttribute) {
+      t = el.getAttribute("aria-label") || el.getAttribute("title") || "";
+    }
+    if (!t) t = el.textContent || "";
+    if (!t && el.value) t = el.value;
+    return String(t).replace(/\s+/g, " ").trim().slice(0, max || 80);
+  }
+
+  function datasetOf(el) {
+    var out = {};
+    if (!el || !el.dataset) return out;
+    var count = 0;
+    for (var k in el.dataset) {
+      if (Object.prototype.hasOwnProperty.call(el.dataset, k) && count < 12) {
+        out[k] = String(el.dataset[k]).slice(0, 80);
+        count++;
+      }
+    }
+    return out;
+  }
+
+  function pageContext() {
+    var ctx = {};
+    var semBtn = document.querySelector("#semester-grid button.bg-blue-600");
+    if (semBtn) {
+      ctx.semester = (semBtn.textContent || "").replace(/[^0-9]/g, "") || textOf(semBtn, 20);
+    }
+    var examSem = document.querySelector("#exam-sem-grid button[aria-pressed='true']");
+    if (examSem) ctx.examSemester = examSem.dataset.sem || textOf(examSem, 20);
+    var modeBtn = document.querySelector("#mode-toggle button[aria-pressed='true']");
+    if (modeBtn) ctx.mode = modeBtn.dataset.mode || textOf(modeBtn, 20);
+    var semSel = document.getElementById("semester-select");
+    if (semSel && semSel.value) ctx.semesterSelect = String(semSel.value).slice(0, 40);
+    var secSel = document.getElementById("section-select");
+    if (secSel && secSel.value) ctx.section = String(secSel.value).slice(0, 40);
+    return ctx;
+  }
+
+  function mergeContext(detail) {
+    var ctx = pageContext();
+    for (var k in ctx) {
+      if (Object.prototype.hasOwnProperty.call(ctx, k)) detail[k] = ctx[k];
+    }
+    return detail;
+  }
+
+  // ---- event listeners -------------------------------------------------
+
+  function onClick(e) {
+    var raw = e.target;
+    if (!raw) return;
+    if (raw.nodeType !== 1) raw = raw.parentElement;
+    if (!raw || !raw.closest) return;
+    var el = raw.closest(
+      "button, a[href], summary, [role='button'], input[type='button'], input[type='submit']"
+    );
+    if (!el) return;
+    var tag = el.tagName.toLowerCase();
+    var text = textOf(el, 80);
+    var target =
+      el.id ||
+      el.getAttribute("aria-label") ||
+      el.getAttribute("data-mode") ||
+      text ||
+      tag;
+    var detail = mergeContext({
+      tag: tag,
+      text: text,
+      id: el.id || "",
+      href: el.href ? String(el.href).slice(0, 200) : "",
+      data: datasetOf(el),
+    });
+    sendEvent("click", target, "click", detail);
+  }
+
+  function onChange(e) {
+    var el = e.target;
+    if (!el || !el.tagName) return;
+    var tag = el.tagName.toLowerCase();
+    var trackedInput =
+      tag === "input" &&
+      /^(checkbox|radio|date|time|range|month|week)$/.test(el.type || "");
+    if (tag !== "select" && !trackedInput) return;
+    var detail = mergeContext({
+      value: String(el.value || "").slice(0, 160),
+      id: el.id || "",
+      name: el.name || "",
+      text:
+        tag === "select" && el.selectedIndex >= 0 && el.options[el.selectedIndex]
+          ? String(el.options[el.selectedIndex].textContent || "").trim().slice(0, 120)
+          : "",
+      data: datasetOf(el),
+    });
+    var target =
+      el.id ||
+      el.name ||
+      (el.dataset && (el.dataset.k || el.dataset.field)) ||
+      tag;
+    sendEvent("select", target, "change", detail);
+  }
+
+  function onSubmit(e) {
+    var form = e.target;
+    if (!form || !form.tagName || form.tagName.toLowerCase() !== "form") return;
+    var fields = {};
+    var count = 0;
+    try {
+      var fd = new FormData(form);
+      fd.forEach(function (value, key) {
+        if (count >= 20 || /pass(word)?|secret/i.test(key)) return;
+        fields[key] = String(value).slice(0, 200);
+        count++;
+      });
+    } catch (err) {}
+    sendEvent(
+      "submit",
+      form.id || form.getAttribute("name") || "form",
+      "submit",
+      mergeContext({
+        fields: fields,
+        action: String(form.getAttribute("action") || "").slice(0, 200),
+      })
+    );
+  }
+
+  var lastHref = location.pathname + location.search;
+  function checkNav() {
+    var now = location.pathname + location.search;
+    if (now !== lastHref) {
+      var from = lastHref;
+      lastHref = now;
+      sendEvent("nav", location.pathname, "navigate", { from: from, to: now });
+      sendTrack();
+    }
+  }
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    sendTrack();
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("change", onChange, true);
+    document.addEventListener("submit", onSubmit, true);
+    setInterval(checkNav, 1000);
   }
 
   // Let the page finish rendering first.
   if (document.readyState === "complete") {
-    setTimeout(send, 0);
+    setTimeout(start, 0);
   } else {
     window.addEventListener("load", function () {
-      setTimeout(send, 0);
+      setTimeout(start, 0);
     });
   }
 })();
