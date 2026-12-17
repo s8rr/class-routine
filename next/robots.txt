@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /next/
+Disallow: /fallback/
+Disallow: /404.html
+
+Sitemap: https://routine.sabbir.cc/sitemap.xml
