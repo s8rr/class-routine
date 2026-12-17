@@ -319,14 +319,29 @@
       el.getAttribute("data-mode") ||
       text ||
       tag;
-    var detail = mergeContext({
+    var detail = {
       tag: tag,
       text: text,
       id: el.id || "",
       href: el.href ? String(el.href).slice(0, 200) : "",
       data: datasetOf(el),
-    });
-    sendEvent("click", target, "click", detail);
+    };
+    var role = el.getAttribute("role") || "";
+    var isLink = tag === "a" && !!el.href;
+    var isSubmitLike =
+      tag === "input" ||
+      role === "submit" ||
+      (tag === "button" && el.form && el.type !== "button");
+    if (isLink || isSubmitLike) {
+      // Navigation may unload the page right away, so send immediately.
+      sendEvent("click", target, "click", mergeContext(detail));
+      return;
+    }
+    // Let the page's own click handler run first so state such as the newly
+    // selected semester is included in the event detail.
+    setTimeout(function () {
+      sendEvent("click", target, "click", mergeContext(detail));
+    }, 0);
   }
 
   function onChange(e) {
