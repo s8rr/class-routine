@@ -29,7 +29,7 @@
       title: 'Tools',
       links: [
         ['Teacher Finder', 'teacher.html'],
-        ['Empty Room', 'test.html'],
+        ['Empty Room Finder', 'test.html'],
         ['Clash Finder', 'clash.html'],
         ['CGPA Calculator', 'cgpa.html']
       ]
@@ -102,8 +102,8 @@
       '<div class="sf-inner">' +
         '<div class="sf-grid">' +
           '<div class="sf-col sf-brand">' +
-            '<div class="sf-name"><span class="sf-dot"></span>C.S.E. Class Routine</div>' +
-            '<p>Routine, tools and resources for the class. Built to make the semester a little easier to follow.</p>' +
+            '<div class="sf-name"><span class="sf-dot"></span>PUC Routine</div>' +
+            '<p>Premier University Chittagong (PUC / PU) CSE class routine, exam routine, tools and resources. Built to make the semester a little easier to follow.</p>' +
           '</div>' +
           columns +
         '</div>' +
