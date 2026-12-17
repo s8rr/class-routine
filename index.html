@@ -75,36 +75,6 @@
         { "@type": "SiteNavigationElement", "position": 8, "name": "PUC Routine Images", "url": "https://routine.sabbir.cc/img.html" },
         { "@type": "SiteNavigationElement", "position": 9, "name": "PUC Routine Archive", "url": "https://routine.sabbir.cc/archive/gallery.html" }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I check my PUC routine?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Select your semester and section on this page, then click a date on the calendar. The resolved day schedule below the calendar shows every class, time and room for that day." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this the official Premier University routine?",
-          "acceptedAnswer": { "@type": "Answer", "text": "PUC Routine is an unofficial student-made viewer of the Premier University Chittagong (PUC / PU) CSE class routine. Always confirm schedule changes with the official university notice board." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does PUC Routine show the exam routine too?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Class / Exam toggle in the header to switch between the class routine and the exam routine for the selected term." }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I calculate my PUC CGPA?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Open the PUC CGPA Calculator, add your courses by semester or manually, enter your grades, and it calculates your CGPA on the UGC scale." }
-        },
-        {
-          "@type": "Question",
-          "name": "Where can I find past PUC routines?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The Routine Archive keeps past sessions so you can view previous Premier University CSE class routines by semester and section." }
-        }
-      ]
     }
   ]
 }
@@ -222,50 +192,6 @@
 
         <!-- ===== EXAM ROUTINE (filled by exam.js) ===== -->
         <div id="exam-view" hidden></div>
-
-        <!-- ===== PUC ROUTINE GUIDE & QUICK LINKS ===== -->
-        <section class="space-y-4" aria-labelledby="puc-routine-about">
-            <h2 id="puc-routine-about" class="text-xl font-bold text-white tracking-tight">PUC Routine – Premier University CSE Class Routine</h2>
-            <p class="text-sm text-neutral-400 leading-relaxed">
-                PUC Routine is a fast, student-made guide to the <strong class="text-neutral-200">Premier University Chittagong (PUC / PU) CSE class routine</strong> and exam routine for Fall 2026. Choose your semester and section above to see the current routine day by day, or use the tools below to plan your semester.
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
-                <a href="live.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">PUC Live Classes</a>
-                <a href="cgpa.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">PUC CGPA Calculator</a>
-                <a href="clash.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">PUC Clash Finder</a>
-                <a href="teacher.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">PU Teacher Finder</a>
-                <a href="test.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">Empty Room Finder</a>
-                <a href="course.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">PUC Course Catalog</a>
-                <a href="img.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">Routine Images</a>
-                <a href="archive/gallery.html" class="bg-[#050505] border border-neutral-900 hover:border-neutral-700 hover:text-white text-neutral-400 rounded-lg px-3 py-2.5 transition-colors">Routine Archive</a>
-            </div>
-        </section>
-
-        <section class="space-y-3" aria-labelledby="puc-routine-faq">
-            <h2 id="puc-routine-faq" class="text-xl font-bold text-white tracking-tight">PUC Routine FAQ</h2>
-            <div class="space-y-2">
-                <details class="bg-[#050505] border border-neutral-900 rounded-xl px-4 py-3">
-                    <summary class="text-sm text-white font-medium cursor-pointer">How do I check my PUC routine?</summary>
-                    <p class="text-sm text-neutral-400 mt-2 leading-relaxed">Select your semester and section on this page, then click a date on the calendar. The resolved day schedule below the calendar shows every class, time and room for that day.</p>
-                </details>
-                <details class="bg-[#050505] border border-neutral-900 rounded-xl px-4 py-3">
-                    <summary class="text-sm text-white font-medium cursor-pointer">Is this the official Premier University routine?</summary>
-                    <p class="text-sm text-neutral-400 mt-2 leading-relaxed">PUC Routine is an unofficial student-made viewer of the Premier University Chittagong (PUC / PU) CSE class routine. Always confirm schedule changes with the official university notice board.</p>
-                </details>
-                <details class="bg-[#050505] border border-neutral-900 rounded-xl px-4 py-3">
-                    <summary class="text-sm text-white font-medium cursor-pointer">Does PUC Routine show the exam routine too?</summary>
-                    <p class="text-sm text-neutral-400 mt-2 leading-relaxed">Yes. Use the Class / Exam toggle in the header to switch between the class routine and the exam routine for the selected term.</p>
-                </details>
-                <details class="bg-[#050505] border border-neutral-900 rounded-xl px-4 py-3">
-                    <summary class="text-sm text-white font-medium cursor-pointer">How do I calculate my PUC CGPA?</summary>
-                    <p class="text-sm text-neutral-400 mt-2 leading-relaxed">Open the <a href="cgpa.html" class="text-blue-400 hover:text-blue-300">PUC CGPA Calculator</a>, add your courses by semester or manually, enter your grades, and it calculates your CGPA on the UGC scale.</p>
-                </details>
-                <details class="bg-[#050505] border border-neutral-900 rounded-xl px-4 py-3">
-                    <summary class="text-sm text-white font-medium cursor-pointer">Where can I find past PUC routines?</summary>
-                    <p class="text-sm text-neutral-400 mt-2 leading-relaxed">The <a href="archive/gallery.html" class="text-blue-400 hover:text-blue-300">Routine Archive</a> keeps past sessions so you can view previous Premier University CSE class routines by semester and section.</p>
-                </details>
-            </div>
-        </section>
 
     </main>
 
