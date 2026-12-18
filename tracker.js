@@ -20,6 +20,14 @@
   if (!ENDPOINT) return;
   if (location.protocol !== "http:" && location.protocol !== "https:") return;
 
+  // Do not record embedded copies of the site (for example the private
+  // session replay viewport, which runs the page in a sandboxed iframe).
+  try {
+    if (window.self !== window.top || window.origin === "null") return;
+  } catch (e) {
+    return;
+  }
+
   var base = ENDPOINT.replace(/\/track\/?$/, "");
   var EVENT_ENDPOINT = base + "/event";
   var SID_KEY = "routine-sid";
