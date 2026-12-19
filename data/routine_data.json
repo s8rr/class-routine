@@ -956,13 +956,7 @@
           "room": "410"
         },
         {
-          "time": "02:30 PM - 04:00 PM",
-          "subject": "IP",
-          "teacher": "NAK",
-          "room": "604"
-        },
-        {
-          "time": "04:00 PM - 05:30 PM",
+          "time": "02:30 PM - 05:30 PM",
           "subject": "IP",
           "teacher": "NAK",
           "room": "604"
@@ -2607,13 +2601,7 @@
           "room": "910"
         },
         {
-          "time": "11:30 AM - 01:00 PM",
-          "subject": "SDP",
-          "teacher": "THA",
-          "room": "905"
-        },
-        {
-          "time": "01:00 PM - 02:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "SDP",
           "teacher": "THA",
           "room": "905"
@@ -2647,7 +2635,7 @@
       ],
       "Monday": [
         {
-          "time": "08:30 AM - 09:30 AM",
+          "time": "08:30 AM - 10:00 AM",
           "subject": "SDP",
           "teacher": "THA",
           "room": "905"
@@ -2739,7 +2727,7 @@
       ],
       "Monday": [
         {
-          "time": "09:30 AM - 10:30 AM",
+          "time": "08:30 AM - 10:30 AM",
           "subject": "SDP",
           "teacher": "THA",
           "room": "905"
@@ -3391,7 +3379,7 @@
           "room": "903"
         },
         {
-          "time": "01:00 PM - 02:30 PM",
+          "time": "11:30 AM - 02:30 PM",
           "subject": "STQA",
           "teacher": "ABIR",
           "room": "1003"
