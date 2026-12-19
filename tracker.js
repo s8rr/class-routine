@@ -31,6 +31,7 @@
   var base = ENDPOINT.replace(/\/track\/?$/, "");
   var EVENT_ENDPOINT = base + "/event";
   var SID_KEY = "routine-sid";
+  var DEVICE_KEY = "routine-did";
 
   var params;
   try {
@@ -94,6 +95,7 @@
         try {
           localStorage.setItem("routine-optout", "1");
           localStorage.removeItem(SID_KEY);
+          localStorage.removeItem(DEVICE_KEY);
         } catch (e) {}
         cleanUrl();
         showToast("Analytics is now off for this browser and network.");
@@ -150,6 +152,94 @@
   } catch (e) {}
   if (sid && !/^[a-zA-Z0-9-]{8,64}$/.test(sid)) sid = null;
 
+  // ---- device identity ------------------------------------------------
+  // A random Device ID lives in localStorage so repeat visits on the same
+  // browser share one identity across 30-minute sessions. If localStorage is
+  // unavailable or cleared, a coarse hash of stable browser traits is sent
+  // as a fallback fingerprint. No canvas/audio probing is used.
+
+  function newDeviceId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        var hex = "";
+        for (var i = 0; i < bytes.length; i++) {
+          hex += (bytes[i] + 256).toString(16).slice(1);
+        }
+        return (
+          hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" +
+          hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20)
+        );
+      }
+    } catch (e) {}
+    return "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  }
+
+  function loadDeviceId() {
+    try {
+      var stored = localStorage.getItem(DEVICE_KEY);
+      if (stored && /^[a-zA-Z0-9-]{8,64}$/.test(stored)) return stored;
+      var created = newDeviceId();
+      localStorage.setItem(DEVICE_KEY, created);
+      return localStorage.getItem(DEVICE_KEY) === created ? created : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fingerprintHash(text) {
+    var h1 = 0xdeadbeef;
+    var h2 = 0x41c6ce57;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (
+      ("00000000" + (h2 >>> 0).toString(16)).slice(-8) +
+      ("00000000" + (h1 >>> 0).toString(16)).slice(-8)
+    );
+  }
+
+  function buildFingerprint() {
+    var parts = [];
+    try {
+      parts.push(navigator.userAgent || "");
+      parts.push(navigator.platform || "");
+      parts.push(navigator.language || "");
+      if (navigator.languages && navigator.languages.join) {
+        parts.push(navigator.languages.join(","));
+      }
+      parts.push(String(navigator.hardwareConcurrency || ""));
+      parts.push(String(navigator.deviceMemory || ""));
+      parts.push(String(navigator.maxTouchPoints || ""));
+      if (screen.width && screen.height) {
+        parts.push(
+          Math.max(screen.width, screen.height) + "x" + Math.min(screen.width, screen.height)
+        );
+      }
+      parts.push(String(screen.colorDepth || ""));
+      parts.push(String(window.devicePixelRatio || ""));
+      try {
+        parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+      } catch (e) {}
+    } catch (e) {}
+    var text = parts.join("|");
+    if (!text.replace(/\|/g, "")) return "";
+    return fingerprintHash(text);
+  }
+
+  var deviceId = loadDeviceId();
+  var fingerprint = buildFingerprint();
+
   var pending = [];
 
   function saveSid(value) {
@@ -180,6 +270,8 @@
         }
       })(),
       title: document.title || "",
+      device_id: deviceId || "",
+      fingerprint: fingerprint || "",
     };
   }
 
